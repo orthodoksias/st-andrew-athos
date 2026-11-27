@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свято-Андреевский скит на Афоне</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: reverent, scholarly, calm; a monastery chronicle rather than a brochure.
+   IDEA: a printed Athonite chronicle (letopis) — chapters, marginal sources, a title page.
+   PICTURE: the granite cathedral and bell tower of the skete above the chestnut woods of Karyes at dusk.
+   COLOUR and TYPE: Aegean slate-green field, white pages, Athonite gold accent; Alegreya titles, Noto Serif text (Cyrillic, Greek, Latin).
+   LAYOUT: full-width title band with picture, sticky chapter row, one reading column with a source margin. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a1c);--ink:light-dark(#1b2224,#e8ecea);--mute:light-dark(#55605f,#a8b3b1);
+--deep:light-dark(#163a3f,#0a2428);--deep2:light-dark(#1f4c52,#12363b);--gold:light-dark(#9a6b12,#d9a845);
+--line:light-dark(#d9dfdd,#2a3a3c);--card:light-dark(#f3f6f5,#152325)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Serif",Georgia,serif;overflow-x:clip}
+a{color:var(--gold);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:Alegreya,"Noto Serif",serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+h3{font-size:24px;margin:34px 0 10px}
+p{margin:0 0 14px;max-width:70ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* title band */
+.hero{background:var(--deep);color:#f1efe6;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,60px);color:#fff}
+.hero .sub{font-size:18px;color:#d7dcd3;margin:16px 0 22px}
+.hero .loc{font-size:14px;color:#b9c4bd;margin-bottom:28px}
+.hero svg{display:block;width:100%;height:auto}
+.langs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.langs button{font:600 15px "Noto Serif",serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #8aa3a0;background:transparent;color:#f1efe6;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14201f}
+/* chapter row */
+nav.toc{position:sticky;top:0;z-index:5;background:var(--deep2);border-top:1px solid #2f5d63}
+nav.toc .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex:none;color:#e9ede6;text-decoration:none;padding:12px 12px;font-size:14.5px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav.toc a:hover{color:#fff;background:#ffffff14}
+@media(max-width:900px){nav.toc{position:static}}
+/* chapters */
+.ch{border-bottom:1px solid var(--line)}
+.ch .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px)}
+.ch .num{font:500 15px Alegreya,serif;color:var(--gold);margin-bottom:6px}
+aside.src{font-size:13.5px;color:var(--mute);border-left:2px solid var(--gold);padding-left:16px;align-self:start;position:sticky;top:70px}
+aside.src h4{font:600 14px "Noto Serif",serif;color:var(--ink);margin:0 0 8px}
+aside.src ol{margin:0;padding-left:18px}aside.src li{margin-bottom:6px}
+.note{background:var(--card);border-radius:6px;padding:14px 18px;font-size:15px;margin:18px 0;max-width:70ch}
+.note b{color:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.y{white-space:nowrap}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0}
+.person{background:var(--card);border-radius:8px;padding:16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
+.person svg{width:56px;height:56px}
+.person b{display:block;font-family:Alegreya,serif;font-size:18px;line-height:1.15;margin-bottom:4px}
+.person .y{color:var(--gold);font-size:13.5px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:14px 0 22px}
+.gal a{display:block;background:var(--card);border-radius:8px;padding:16px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.gal a:hover{border-color:var(--gold)}
+.gal b{display:block;font-family:Alegreya,serif;font-size:18px;margin-bottom:4px;color:var(--gold)}
+.gal span{font-size:14px;color:var(--mute)}
+.timeline{list-style:none;padding:0;margin:14px 0 20px;max-width:70ch}
+.timeline li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.timeline .y{font-family:Alegreya,serif;font-weight:700;color:var(--gold);font-size:18px;white-space:nowrap}
+.contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.contact div{background:var(--card);border-radius:8px;padding:16px;font-size:15px}
+.contact b{font-family:Alegreya,serif;font-size:19px;display:block;margin-bottom:6px}
+.nowrap{white-space:nowrap}
+footer{background:var(--deep);color:#cfd6d0;font-size:14px}
+footer p{max-width:none}
+footer a{color:#e7c26f}
+.l{display:none}
+html[data-lang=ru] .l.ru,html[data-lang=el] .l.el,html[data-lang=en] .l.en{display:block}
+html[data-lang=ru] span.l.ru,html[data-lang=el] span.l.el,html[data-lang=en] span.l.en{display:inline}
+@media(max-width:900px){.ch .wrap{grid-template-columns:minmax(0,1fr)}aside.src{position:static}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.timeline li{grid-template-columns:80px minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<div>
+<div class="langs" role="group" aria-label="Language">
+<button type="button" data-set="ru" aria-pressed="true">Русский</button>
+<button type="button" data-set="el" aria-pressed="false">Ελληνικά</button>
+<button type="button" data-set="en" aria-pressed="false">English</button>
+</div>
+<h1><span class="l ru">Свято-Андреевский скит на Афоне</span><span class="l el">Ιερά Σκήτη Αγίου Ανδρέου (Σεράι), Άγιον Όρος</span><span class="l en">The Skete of St Andrew (Serai), Mount Athos</span></h1>
+<p class="sub"><span class="l ru">Келия преподобного Антония Великого, русский скит апостола Андрея Первозванного (1849), ныне скит монастыря Ватопед</span><span class="l el">Κελλί του Αγίου Αντωνίου, ρωσική σκήτη του Αποστόλου Ανδρέα (1849), σήμερα σκήτη της Μονής Βατοπαιδίου</span><span class="l en">Once the kellion of St Anthony the Great, a Russian skete of the Apostle Andrew from 1849, today a dependency of Vatopedi Monastery</span></p>
+<p class="loc"><span class="l ru">Карея, Святая Гора Афон, Греция · 40°15′43″ с. ш., 24°14′39″ в. д.</span><span class="l el">Καρυές, Άγιον Όρος · 40°15′43″ Β, 24°14′39″ Α</span><span class="l en">Karyes, Mount Athos, Greece · 40°15′43″ N, 24°14′39″ E</span></p>
+</div>
+<svg viewBox="0 0 640 400" role="img" aria-label="Собор и колокольня скита над лесами Кареи (иллюстрация)">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4a50"/><stop offset=".7" stop-color="#4c7a78"/><stop offset="1" stop-color="#c9a25a"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd3cc"/><stop offset=".55" stop-color="#b3b9b2"/><stop offset="1" stop-color="#8d958f"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e8a84"/><stop offset=".5" stop-color="#3d6a66"/><stop offset="1" stop-color="#24474a"/></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a3e"/><stop offset="1" stop-color="#173322"/></linearGradient>
+<g id="tree"><ellipse cx="0" cy="0" rx="22" ry="17" fill="#244d33"/><ellipse cx="-6" cy="-5" rx="12" ry="8" fill="#356a46"/></g>
+<g id="cross"><rect x="-1.5" y="-16" width="3" height="16" fill="#e2bd62"/><rect x="-6" y="-12" width="12" height="2.5" fill="#e2bd62"/><rect x="-4" y="-6" width="8" height="2" fill="#e2bd62" transform="rotate(-18 0 -5)"/></g>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="520" cy="300" r="60" fill="#e8c77a" opacity=".35"/>
+<path d="M0 300 Q120 250 230 280 T470 260 T640 270 V400 H0Z" fill="#2a4e4c" opacity=".7"/>
+<!-- bell tower -->
+<rect x="90" y="150" width="56" height="170" fill="url(#wall)"/>
+<rect x="96" y="120" width="44" height="34" fill="url(#wall)"/>
+<path d="M96 120 L118 70 L140 120Z" fill="url(#dome)"/>
+<use href="#cross" x="118" y="70"/>
+<rect x="108" y="128" width="20" height="22" rx="10" fill="#36494a"/>
+<rect x="104" y="175" width="28" height="40" rx="14" fill="#3e5455"/>
+<rect x="106" y="240" width="24" height="30" rx="12" fill="#3e5455"/>
+<!-- cathedral body -->
+<rect x="190" y="200" width="330" height="130" fill="url(#wall)"/>
+<rect x="190" y="196" width="330" height="8" fill="#e6e8e1"/>
+<g fill="#3e5455"><rect x="215" y="235" width="18" height="40" rx="9"/><rect x="255" y="235" width="18" height="40" rx="9"/><rect x="437" y="235" width="18" height="40" rx="9"/><rect x="477" y="235" width="18" height="40" rx="9"/></g>
+<!-- central drum and dome -->
+<rect x="310" y="140" width="90" height="62" fill="url(#wall)"/>
+<g fill="#3e5455"><rect x="322" y="152" width="12" height="32" rx="6"/><rect x="349" y="152" width="12" height="32" rx="6"/><rect x="376" y="152" width="12" height="32" rx="6"/></g>
+<path d="M304 142 Q355 60 406 142Z" fill="url(#dome)"/>
+<use href="#cross" x="355" y="86"/>
+<!-- side domes -->
+<rect x="222" y="170" width="44" height="32" fill="url(#wall)"/><path d="M218 172 Q244 128 270 172Z" fill="url(#dome)"/><use href="#cross" x="244" y="140"/>
+<rect x="444" y="170" width="44" height="32" fill="url(#wall)"/><path d="M440 172 Q466 128 492 172Z" fill="url(#dome)"/><use href="#cross" x="466" y="140"/>
+<!-- portal -->
+<path d="M335 330 V270 Q355 246 375 270 V330Z" fill="#2b3c3d"/>
+<rect x="190" y="326" width="330" height="6" fill="#7c847e"/>
+<!-- woods -->
+<path d="M0 340 Q160 310 320 335 T640 325 V400 H0Z" fill="url(#hill)"/>
+<use href="#tree" x="40" y="342"/><use href="#tree" x="170" y="338"/><use href="#tree" x="300" y="350"/><use href="#tree" x="560" y="340"/><use href="#tree" x="610" y="352"/><use href="#tree" x="450" y="356"/>
+<path d="M0 372 Q200 352 400 372 T640 368 V400 H0Z" fill="#132a1c"/>
+</svg>
+</div>
+</header>
+<div class="l ru" lang="ru">
+<nav class="toc" aria-label="Разделы"><div class="scroll">
+<a href="#ru-1">1. История</a><a href="#ru-2">2. Настоятели</a><a href="#ru-3">3. Личности</a><a href="#ru-4">4. Нынешняя жизнь</a><a href="#ru-5">5. Архив</a><a href="#ru-6">6. Фотографии</a><a href="#ru-7">7. Святыни и обители</a><a href="#ru-8">8. Контакты</a>
+</div></nav>
+
+<section class="band ch" id="ru-1"><div class="wrap"><div>
+<div class="num">Раздел 1</div>
+<h2>История скита</h2>
+<ol class="timeline">
+<li><span class="y">1057</span><span>Первое упоминание монастыря Ксистру (Ксестос) на месте будущего скита</span></li>
+<li><span class="y">1651</span><span>Патриарх Афанасий III Пателарий поселяется в келии преподобного Антония Великого</span></li>
+<li><span class="y">1761</span><span>Патриарх Серафим II строит трёхэтажный дом «Серай» с храмом апостола Андрея</span></li>
+<li><span class="y">1841</span><span>Иноки Виссарион и Варсонофий выкупают келию у Ватопеда</span></li>
+<li><span class="y">1849</span><span>22 октября: торжественное открытие скита</span></li>
+<li><span class="y">1900</span><span>Освящение Андреевского собора</span></li>
+<li><span class="y">1913</span><span>Высылка имяславцев с Афона</span></li>
+<li><span class="y">1926</span><span>Устав Афона утверждён законом Греции: все монахи становятся греческими подданными</span></li>
+<li><span class="y">1958</span><span>Пожар: сгорели западный корпус и библиотека</span></li>
+<li><span class="y">1971–1975</span><span>Кончина последних русских насельников; скит пустеет</span></li>
+<li><span class="y">1992</span><span>Заселение скита греческим братством из Ватопеда</span></li>
+</ol>
+
+<h3 id="ru-1a">1а. Афон до XIX века и келия святого Антония</h3>
+<p>Афон, восточный «палец» полуострова Халкидики, стал местом монашеской жизни уже в IX веке, а в 963 году преподобный Афанасий Афонский основал Великую Лавру, первый крупный общежительный монастырь. В X–XI веках возникли Ивирон, Ватопед, Зограф, Хиландар и другие обители; среди них был и русский монастырь (Ксилургу, затем Пантелеимонов). После падения Константинополя в 1453 году Святая Гора оказалась под властью Османской империи, сохранив самоуправление через Протат в Карее и покровительство православных государей, в том числе московских царей.</p>
+<p>На месте будущего скита, в нескольких минутах ходьбы к северу от Кареи, стоял монастырь Ксистру (Ксестос), впервые упомянутый в 1057 году. По сведениям греческих источников, он пришёл в упадок в XV веке после пиратских набегов. Позднее здесь существовала келия преподобного Антония Великого, принадлежавшая Протату, а с 1661 года монастырю Ватопед.</p>
+<p>Келия связана с двумя бывшими Константинопольскими патриархами (подробнее в разделе 2). Около 1651 года здесь поселился Афанасий III Пателарий. В 1761 году (по другим данным, в 1768 году) патриарх Серафим II выстроил на месте ветхой келии трёхэтажный дом с храмом святого апостола Андрея Первозванного и преподобного Антония на первом этаже и храмом Покрова Богородицы на втором. Местные жители прозвали это здание «Серай», то есть «дворец». После отъезда Серафима в Россию келия вернулась Ватопеду и пришла в запустение.</p>
+<div class="note"><b>Расхождение в источниках.</b> Английская Википедия связывает основание дома с патриархом Афанасием II (середина XV века), а русскоязычные и ватопедские источники с Афанасием III Пателарием (XVII век). Дату постройки Серафима II одни источники указывают как 1761 год, другие как 1768 год.</div>
+
+<h3 id="ru-1b">1б. Начальная история скита, 1839–1855 (по Летописи)</h3>
+<p>Основатели скита, схимонахи Виссарион (Толмачёв, род. 1808, тульский купец) и Варсонофий (Вавилов, †1850), подвизались на Афоне с конца 1820-х годов. По Летописи, они жили в Ивирском монастыре, затем в Преображенской и Троицкой келиях и в Ильинском скиту, искали место для русского общежития и в конце 1830-х годов обратили внимание на опустевший Серай.</p>
+<p>В 1841 году иноки выкупили Серайскую келию у Ватопеда и собрали около двадцати русских монахов. С 1842 года при поддержке императора Николая I началось расширение построек. В 1845 году Афон посетил великий князь Константин Николаевич, и после этого начались переговоры о придании келии статуса скита. Главным ходатаем стал духовный писатель Андрей Николаевич Муравьёв, получивший звание ктитора.</p>
+<p>В 1849 году Ватопед дал согласие, предоставив скиту право избирать игумена и иметь собственную печать, и передал ему устав (омологию). Патриарх Анфим IV выдал грамоту об утверждении скита. 22 октября 1849 года состоялось торжественное открытие: митрополит Адрианопольский Григорий, живший на покое в Ватопеде, возвёл Виссариона в сан игумена и вручил скиту келейную икону патриарха Афанасия «В скорбех и печалех Утешение». Вскоре после открытия, в 1850 году, скончался Варсонофий.</p>
+<p>Летопись подробно описывает первые годы общины: строительство, сбор пожертвований в России, переписку с покровителями. Среди корреспондентов скита были святой Иоанн Кронштадтский (в более поздний период), Муравьёв, археолог Пётр Севастьянов, писатель Константин Леонтьев. Части Летописи охватывают годы до 1863 года, включая кончину игумена Виссариона в 1862 году.</p>
+<div class="note"><b>О Летописи.</b> «Летопись Свято-Андреевского скита на Афоне» вышла в 1911 году; основным её автором издатели переиздания называют иеросхимонаха Антония (Булатовича). Второе, дополненное издание «Летопись Свято-Андреевского скита на Афоне. Первая часть: 1841–1863» выпущено в 2024 году (Святая Гора Афон: Ватопед; Москва: Старая Басманная; научный редактор М. Г. Талалай; 308 с. + XXIV с. ил.). Текст сверен и прокомментирован по документам «Русского архива Андреевского скита», хранящегося в Ватопеде.</div>
+
+<h3 id="ru-1v">1в. Расцвет до 1917 года и подворья</h3>
+<p>После Виссариона скитом 25 лет управлял архимандрит Феодорит. При нём в 1867 году, в присутствии великого князя Алексея Александровича, был заложен главный собор, возведены братские корпуса и открыты подворья. При игумене Иосифе (Беляеве) строительство было завершено: 16 июля 1900 года собор во имя апостола Андрея освятили патриарх Иоаким III и епископ Волоколамский Арсений (Стадницкий) в присутствии морского министра А. А. Бирилёва и посла И. А. Зиновьева.</p>
+<p>Собор, построенный по проекту петербургского архитектора М. А. Щурупова, считается крупнейшим храмом Афона и одним из крупнейших на Балканах: около 60 м в длину, около 30 м в ширину, 29 м в высоту, сложен из гранита, имеет 150 окон. Колокольня высотой 37 м несла 25 колоколов, крупнейший весом около 5 тонн. Позолоченный резной иконостас изготовлен в Одессе. Всего в скиту было 14–18 храмов и параклисов, больница, иконописная и фотографическая мастерские, типография, аптека и кузница.</p>
+<p>Численность братии быстро росла: около 500 человек (вместе с подворьями) в 1906 году и около 700 к 1914 году. Скит издавал ежемесячный журнал «Наставления и утешения святой веры христианской», который печатался в Одессе.</p>
+<p><b>Подворья.</b> Скит имел подворья в Константинополе (с храмом апостола Андрея), Салониках, Одессе (с храмом преподобного Сергия Радонежского), Ростове-на-Дону, Таганроге и Санкт-Петербурге, а также метох в Кавале. Петербургское подворье с храмом Благовещения Пресвятой Богородицы на углу 5-й Рождественской и Дегтярной улиц построено в 1889–1892 годах по проекту Н. Н. Никонова на земле, пожертвованной А. У. Джамусовой. Пятиглавый двухэтажный храм вмещал около 1500 человек; главный престол освящён 22 октября 1892 года. Прихожанином подворья был Иннокентий Сибиряков (раздел 3а).</p>
+<p>В 1912–1913 годах скит оказался в центре спора об имяславии (раздел 3б). В январе 1913 года сторонники имяславия избрали игуменом монаха Давида вместо игумена Иеронима; летом 1913 года после прибытия русских кораблей более 600 монахов-имяславцев были вывезены с Афона в Одессу, из них около 185 из Андреевского скита.</p>
+
+<h3 id="ru-1g">1г. Упадок, «эллинизация» Афона и опустение (1917–1992)</h3>
+<p>Революция 1917 года прервала поток паломников, пожертвований и новых послушников из России. Подворья в Константинополе, Одессе, Петербурге, Ростове и Таганроге были утрачены или закрыты в начале 1920-х годов; метох в Кавале отошёл в 1923–1924 годах. Петербургское подворье закрыли в 1933 году, монахов арестовали и сослали, а здание передали архиву, который занимает его и сейчас.</p>
+<p>После 1912 года Афон вошёл в состав Греции. Устав Святой Горы 1924 года, утверждённый греческим законом 10 сентября 1926 года, объявил всех афонских монахов греческими подданными; негреки могли получить гражданство только после десяти лет жизни на Горе, а прежние уставы и привилегии славянских обителей отменялись. С середины 1920-х годов греческие власти фактически перестали пускать русских, желающих постричься на Афоне. Историк М. В. Шкаровский оценивает эту политику как целенаправленное сокращение негреческого, прежде всего русского, монашества. По его данным, число русских монахов на Афоне сократилось с примерно 5000 в 1912 году до 2110 в 1920 году и около 700 в 1938 году. В Андреевском скиту было около 150 насельников в 1920 году, около 100 в 1929 году и 85 в 1938 году.</p>
+<p>После Второй мировой войны въезд из СССР был практически закрыт. В 1958 году пожар уничтожил западный корпус и библиотеку с греческими и славянскими рукописями. В 1962 году в скиту оставалось 6 монахов. Последний игумен, схиархимандрит Михаил, скончался в 1965 году, и нового игумена не избирали. По греческим источникам, последний русский монах Сампсон умер в 1971 году; «Монахологии» указывают, что он перешёл в Пантелеимонов монастырь в 1969 году, а последним насельником был иеродиакон Симеон (†1975). Скит перешёл под непосредственное управление Ватопеда и около двадцати лет стоял пустым. С 1953 года в одном из его корпусов размещалась Афониадская церковная академия.</p>
+
+<h3 id="ru-1d">1д. Греческое братство и возрождение (с 1992 года)</h3>
+<p>В 1990 году Ватопед вернулся к общежительному уставу под руководством игумена Ефрема и старца Иосифа Ватопедского. В 1992 году в Андреевский скит из Ватопеда переселилось греческое братство; в 2001 году к нему присоединились молодые монахи. Сейчас в скиту около двадцати монахов, в том числе несколько русскоязычных. Братство заботится о сохранении икон и построек, в скиту работает реставрационная мастерская.</p>
+<p>Восстановление огромного комплекса не завершено. По репортажу портала «Православие.ру» (2017), большинство из 18 храмов начала XX века утратили внутреннее убранство, дореволюционные колокола не подняты на колокольню, полностью сохранились лишь старый греческий кириакон и нижний храм Покрова. Собор с одесским иконостасом действует, к нему приходят паломники.</p>
+</div>
+<aside class="src"><h4>Источники раздела</h4><ol>
+<li><a href="https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B8%D1%82_(%D0%90%D1%84%D0%BE%D0%BD)">Википедия: Андреевский скит (Афон)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Skete_of_Saint_Andrew">Wikipedia: Skete of Saint Andrew</a></li>
+<li><a href="https://www.vatopedi.gr/en/agion-oros/i-skiti-tou-agiou-andreou-serai/">Монастырь Ватопед: The Skete of Saint Andrew (Serai)</a></li>
+<li><a href="https://oldbasman.ru/magazin-2/product/letopis-svyato-andreevskogo-skita-na-afone-pervaya-chast-1841-1863">Летопись Свято-Андреевского скита. Ч. 1 (2024), издательство «Старая Басманная»</a></li>
+<li><a href="https://tass.ru/kultura/22927907">ТАСС: презентация Летописи в РНБ (2025)</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkie-obiteli-afona-i-elladskaja-tserkov-v-20-veke/1">М. В. Шкаровский. Русские обители Афона и Элладская Церковь в XX веке</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkie-obiteli-afona-i-elladskaja-tserkov-v-20-veke/3">Шкаровский: Подворье скита в Санкт-Петербурге</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkij-afon-xix-xx-vekov-monahologii-obitelej-na-afone-tom-3/1">Русский Афон XIX–XX вв. Монахологии. Т. 3</a></li>
+<li><a href="https://www.allovergreece.com/el/mount-athos-sketes/skiti-agiou-andrea-serai-agion-oros">AllOverGreece: Σκήτη Αγίου Ανδρέα</a></li>
+<li><a href="http://www.pravoslavie.ru/109101.html">Православие.ру: «Сей рай»: будни Андреевского скита (2017)</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="ru-2"><div class="wrap"><div>
+<div class="num">Раздел 2</div>
+<h2>Настоятели и дикеи</h2>
+<p>До 1841 года келия святого Антония принадлежала Протату, а затем Ватопеду, и управлялась назначенными ими старцами; их имена, кроме двух патриархов, в доступных источниках не сохранились. В 1849–1965 годах скит возглавляли избираемые братией игумены (по-гречески «дикеи»), с 1992 года скит управляется монастырём Ватопед.</p>
+<h3>Два Константинопольских патриарха в келии святого Антония</h3>
+<div class="people">
+<div class="person"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#163a3f"/><circle cx="28" cy="28" r="23" fill="none" stroke="#d9a845"/><text x="28" y="35" text-anchor="middle" font-family="Alegreya" font-size="20" fill="#f1efe6">АП</text></svg><div><b>Афанасий III Пателарий</b><span class="y">ок. 1597 – 1654</span><br>Уроженец Крита, дважды кратко занимал Константинопольский престол (1634 и 1652). Около 1651 года избрал для жизни келию святого Антония на Афоне. Позднее был в Молдавии и Москве и скончался в 1654 году в Лубенском Мгарском Преображенском монастыре. Почитается как святой Афанасий Сидящий, Лубенский чудотворец. Его келейная икона «В скорбех и печалех Утешение» стала главной святыней скита.</div></div>
+<div class="person"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#163a3f"/><circle cx="28" cy="28" r="23" fill="none" stroke="#d9a845"/><text x="28" y="35" text-anchor="middle" font-family="Alegreya" font-size="20" fill="#f1efe6">СII</text></svg><div><b>Серафим II (Анина)</b><span class="y">патриарх 1757–1761, †1779</span><br>Уроженец Эпира. После низложения удалился на Афон, приобрёл келию и в 1761 (или 1768) году выстроил «Серай» с храмом апостола Андрея. Во время русско-турецкой войны 1768–1774 годов поддержал антиосманское движение, уехал в Россию и скончался в том же Лубенском Мгарском монастыре, где покоился Афанасий.</div></div>
+</div>
+<h3>Игумены русского скита</h3>
+<table class="stack"><thead><tr><th>Настоятель</th><th>Годы</th><th>Кратко</th></tr></thead><tbody>
+<tr><td>Схиеромонах Виссарион (Толмачёв)</td><td class="y">1849–1862</td><td>Родился в 1808 году, тульский купец, на Афоне с 1829 года, основатель скита. Скончался 26 апреля 1862 года.</td></tr>
+<tr><td>Архимандрит Феодорит (Крестовников)</td><td class="y">1862–1887</td><td>Родился в 1822 году в Симбирской губернии, на Афоне с 1843 года. Заложил собор, построил корпуса, открыл подворья.</td></tr>
+<tr><td>Схиеромонах Феоклит (Позднеев)</td><td class="y">1887–1891</td><td>Родился в 1833 году в Тульской губернии, на Афоне с 1868 года.</td></tr>
+<tr><td>Архимандрит Иосиф (Беляев)</td><td class="y">1891/92–1908</td><td>Родился в 1846 году в Ярославской губернии. Завершил строительство и освящение собора. Скончался 7 июня 1908 года.</td></tr>
+<tr><td>Архимандрит Иероним (Силин)</td><td class="y">1908–1920</td><td>Родился в 1866 году во Владимирской губернии, противник имяславия; в 1913 году кратко был смещён избранием монаха Давида и восстановлен. Скончался 10 января 1920 года.</td></tr>
+<tr><td>Схиархимандрит Митрофан (Щербаков)</td><td class="y">1920–1949</td><td>Родился в 1874 году, в скиту с 1897 года, в 1911–1915 годах настоятель петербургского подворья. Возглавлял скит в годы его упадка.</td></tr>
+<tr><td>Схиархимандрит Михаил (Дмитриев)</td><td class="y">1949–1965</td><td>Родился в 1887 году в Псковской губернии, в скиту с 1911 года. Последний игумен русского скита.</td></tr>
+<tr><td>Управление Ватопеда</td><td class="y">1965/1971–1992</td><td>Игумен не избирался; скит опустел.</td></tr>
+<tr><td>Архимандрит Ефрем (Куцу), игумен Ватопеда</td><td class="y">с 1992</td><td>Под его руководством в скит переселилось греческое братство. Русскоязычные источники называют его игуменом скита.</td></tr>
+</tbody></table>
+<div class="note">Даты игумена Иосифа расходятся: «Монахологии» указывают 1892–1908, русская Википедия говорит о правлении до 1913 года. Подлинных фотографий настоятелей со свободной лицензией найти не удалось, поэтому вместо портретов даны монограммы.</div>
+</div>
+<aside class="src"><h4>Источники раздела</h4><ol>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkij-afon-xix-xx-vekov-monahologii-obitelej-na-afone-tom-3/1">Русский Афон XIX–XX вв. Монахологии. Т. 3</a></li>
+<li><a href="https://www.pravenc.ru/text/158790.html">Православная энциклопедия: Виссарион</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B8%D1%82_(%D0%90%D1%84%D0%BE%D0%BD)">Википедия: Андреевский скит</a></li>
+<li><a href="https://www.vatopedi.gr/en/agion-oros/i-skiti-tou-agiou-andreou-serai/">Ватопед: история скита</a></li>
+<li><a href="http://www.pravoslavie.ru/109101.html">Православие.ру (2017)</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="ru-3"><div class="wrap"><div>
+<div class="num">Раздел 3</div>
+<h2>Выдающиеся личности скита</h2>
+<h3 id="ru-3a">3а. Схимонах Иннокентий (Сибиряков), ктитор скита</h3>
+<p>Иннокентий Михайлович Сибиряков родился 30 октября 1860 года в Иркутске в купеческой семье. Его отец, первый в роду золотопромышленник, нашёл золото в бассейне реки Бодайбо. Рано потеряв родителей, Иннокентий в 14 лет стал наследником огромного состояния. Он учился в Петербурге и тратил деньги на просвещение: поддерживал Высшие женские (Бестужевские) курсы и Женский медицинский институт, библиотеки и музеи Сибири (Минусинск, Томск, Барнаул), издание научных трудов, помогал студентам и рабочим приисков, подарил П. Ф. Лесгафту дом для его лаборатории. Родственники пытались признать его душевнобольным за раздачу состояния.</p>
+<p>Сибиряков был прихожанином петербургского подворья Андреевского скита. 1 октября 1896 года он принял там постриг в рясофор и уехал на Афон, в 1899 году принял схиму с именем Иннокентий. По данным М. В. Шкаровского, он пожертвовал около 2,4 млн рублей на завершение петербургского подворья и Андреевского собора на Афоне, а также на больничный корпус. Скит считает его своим ктитором. Схимонах Иннокентий скончался 6 ноября 1901 года и похоронен в скиту; его глава хранится в скитской костнице.</p>
+<h3 id="ru-3b">3б. Иеросхимонах Антоний (Булатович), автор Летописи</h3>
+<p>Александр Ксаверьевич Булатович родился 26 сентября 1870 года в Орле. Окончил Александровский лицей (1891), служил в лейб-гвардии Гусарском полку. В 1896–1899 годах был в Эфиопии с миссией Красного Креста, стал доверенным лицом негуса Менелика II, первым из европейцев пересёк Каффу и описал её, получил серебряную медаль Русского географического общества. В 1900 году воевал в Китае. В 1903 году, по совету святого Иоанна Кронштадтского, оставил армию и стал монахом на Афоне, получив имя Антоний; позднее принял сан иеросхимонаха и жил в Андреевском скиту.</p>
+<p><b>Летопись.</b> По данным издателей переиздания 2024 года, Булатович был основным автором «Летописи Свято-Андреевского скита», изданной в 1911 году. Он работал с документами скитского архива, и благодаря его тексту история основания скита в 1841–1863 годах известна в подробностях.</p>
+<p><b>Имяславие.</b> В 1912 году по просьбе игумена Иеронима Булатович дал отзыв о книге схимонаха Илариона «На горах Кавказа». Сначала он счёл учение о Божественности Имени Божия ошибочным, но затем изменил мнение и стал одним из вождей имяславия, издав «Апологию веры во Имя Божие и во Имя Иисус» (1913). Синод Русской Церкви и Константинопольский патриархат осудили учение; летом 1913 года имяславцев силой вывезли с Афона. Булатович покинул Гору ещё в феврале 1913 года и больше не вернулся. В Первую мировую войну служил полковым священником, был награждён наперсным крестом на георгиевской ленте. Убит грабителями 5–6 декабря 1919 года в Луциковке Харьковской губернии, защищая женщину.</p>
+</div>
+<aside class="src"><h4>Источники раздела</h4><ol>
+<li><a href="https://azbyka.ru/fiction/blagotvoritel-innokentij-sibiryakov-tatyana-shoroxova/">Т. Шорохова. Благотворитель Иннокентий Сибиряков</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkie-obiteli-afona-i-elladskaja-tserkov-v-20-veke/3">Шкаровский: Подворье скита в Санкт-Петербурге</a></li>
+<li><a href="https://orthochristian.com/109231.html">OrthoChristian: St Andrew's Skete</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%D0%B8%D0%B9_(%D0%91%D1%83%D0%BB%D0%B0%D1%82%D0%BE%D0%B2%D0%B8%D1%87)">Википедия: Антоний (Булатович)</a></li>
+<li><a href="https://oldbasman.ru/magazin-2/product/letopis-svyato-andreevskogo-skita-na-afone-pervaya-chast-1841-1863">Летопись (2024), «Старая Басманная»</a></li>
+<li><a href="https://azbyka.ru/otechnik/Ilarion_Alfeev/svjashennaja-tajna-tserkvi/7_1">Митр. Иларион (Алфеев). Священная тайна Церкви: имяславцы</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="ru-4"><div class="wrap"><div>
+<div class="num">Раздел 4</div>
+<h2>Нынешняя жизнь скита</h2>
+<h3 id="ru-4a">4а. Скит как подразделение Ватопеда</h3>
+<p>На Афоне 20 «правящих» монастырей, и только они владеют землёй и представлены в Священном Киноте. Скиты и келии принадлежат одному из монастырей и подчиняются ему. Андреевский скит стоит на земле Ватопеда, и именно монастырь утверждает его руководство и решает вопросы имущества, ремонта и приёма людей. Скит имеет общежительный устав и празднует 13 декабря (30 ноября по ст. ст.), в день апостола Андрея. В одном из его корпусов находится Афониадская церковная академия.</p>
+<h3 id="ru-4b">4б. Монастырь Ватопед</h3>
+<p>Ватопед основан во второй половине X века тремя учениками преподобного Афанасия Афонского из Адрианополя и занимает второе место в иерархии афонских монастырей после Великой Лавры. Монастырь хранит Пояс Пресвятой Богородицы, главу святителя Иоанна Златоуста и семь чудотворных икон, а его библиотека насчитывает около 2000 рукописей и 35 000 печатных книг. В 1990 году обитель приняла общежительный устав; ныне в ней более 120 монахов, игумен архимандрит Ефрем. Ватопеду принадлежат скиты святого Андрея и святого Димитрия и ряд келий.</p>
+<h3 id="ru-4v">4в. Посещение паломниками</h3>
+<p>На Афон допускаются только мужчины. Для въезда нужен диамонитирион, разрешение Бюро паломников (Уранополи <span class="nowrap">+30 23770 71421</span>, Салоники <span class="nowrap">+30 2310 833733</span>); число разрешений в день ограничено, их бронируют заранее. Из Уранополи паром идёт в порт Дафни, оттуда автобус в Карею. Скит находится примерно в 500 м от Кареи. Ночлег оформляется заранее через Ватопед (форма гостеприимства на сайте монастыря) или по телефону скита. Паломникам показывают собор, часть главы апостола Андрея и икону «Елеуса».</p>
+<h3 id="ru-4g">4г. Отношения Константинопольского патриархата и Русской Церкви с 2010-х годов</h3>
+<p>Отношения Москвы и Константинополя ухудшались с 2010-х годов из-за споров о первенстве, подготовки Всеправославного собора 2016 года на Крите (РПЦ в нём не участвовала) и особенно из-за Украины. 11 октября 2018 года Синод Константинопольского патриархата снял анафемы с глав двух непризнанных украинских церквей и продолжил процесс предоставления автокефалии; в январе 2019 года патриарх Варфоломей подписал томос Православной церкви Украины.</p>
+<p>15 октября 2018 года Синод РПЦ в Минске признал продолжение евхаристического общения с Константинополем невозможным. Верующим РПЦ запрещено причащаться и участвовать в таинствах в храмах Константинопольского патриархата, включая Афон; посещать Гору как паломники им не запрещено. В РПЦ действия патриарха Варфоломея расценивают как вторжение на свою каноническую территорию и недружественную политику; в Фанаре считают их осуществлением прав Матери-Церкви. После 2022 года противоречия углубились: патриарх Варфоломей осуждает войну России против Украины и позицию руководства РПЦ. Для русскоязычных паломников Андреевского скита эти разногласия означают, что евхаристическое общение остаётся прерванным.</p>
+</div>
+<aside class="src"><h4>Источники раздела</h4><ol>
+<li><a href="https://en.wikipedia.org/wiki/Vatopedi">Wikipedia: Vatopedi</a></li>
+<li><a href="https://www.vatopedi.gr/en/epikinonia/">Ватопед: контакты и гостеприимство</a></li>
+<li><a href="https://athos.guide/en/pilgrims/info-for-pilgrims">Athos.guide: информация для паломников</a></li>
+<li><a href="https://lenta.ru/news/2018/10/15/no_pray/">Лента.ру, 15.10.2018</a></li>
+<li><a href="https://meduza.io/feature/2018/10/16/russkaya-pravoslavnaya-tserkov-razorvala-otnosheniya-s-konstantinopolem-iz-za-ukrainy-glavnoe">Медуза, 16.10.2018</a></li>
+<li><a href="https://carnegieendowment.org/ru/europe/posts/2018/10/the-church-strikes-back-moscow-breaks-with-constantinople">Carnegie: Москва разрывает с Константинополем</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="ru-5"><div class="wrap"><div>
+<div class="num">Раздел 5</div>
+<h2>Архив Андреевского скита</h2>
+<p>Скит вёл обширную переписку с иерархами, монахами, членами императорской фамилии и простыми жертвователями со всей Российской империи. Архив пережил пожар 1958 года, уничтоживший библиотеку. После опустения скита документы остались в распоряжении Ватопеда; ныне «Русский архив Андреевского скита» хранится в монастыре Ватопед и систематизирован его братией. В нём рукописи, хозяйственные документы, чертежи и письма, в том числе святого Иоанна Кронштадтского, преподобного Исаии (Гомолко), Святогорца (Вешнина), А. Н. Муравьёва, П. И. Севастьянова и К. Н. Леонтьева.</p>
+<p>Работа с архивом ведётся самим Ватопедом и привлечёнными им исследователями; результатом стало издание Летописи 2024 года. Свободного доступа к архиву нет: исследователи из России, по имеющимся сведениям, к нему не допускаются, и монастырь не публикует правил доступа. Связаться с Ватопедом можно по адресу <span class="nowrap">info@vatopedi.gr</span>.</p>
+</div>
+<aside class="src"><h4>Источники раздела</h4><ol>
+<li><a href="https://tass.ru/kultura/22927907">ТАСС: о Летописи и архиве</a></li>
+<li><a href="https://oldbasman.ru/magazin-2/product/letopis-svyato-andreevskogo-skita-na-afone-pervaya-chast-1841-1863">Летопись (2024)</a></li>
+<li><a href="https://chtyvo.org.ua/authors/Shumylo_Serhii/Nevidomi_efiopski_lysty_iieroskhymonakha_Antoniia_Bulatovycha_za_berezenzhovten_1911_r_z_arkhivu_And.pdf">С. Шумило. Неизвестные эфиопские письма Булатовича из архива Андреевского скита</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="ru-6"><div class="wrap"><div>
+<div class="num">Раздел 6</div>
+<h2>Фотографии</h2>
+<h3 id="ru-6a">6а. Исторические фотографии</h3>
+<div class="gal">
+<a href="https://commons.wikimedia.org/wiki/Category:Skete_of_Saint_Andrew"><b>Wikimedia Commons</b><span>Категория «Skete of Saint Andrew»: открытки и снимки начала XX века, свободные лицензии с указанием авторства</span></a>
+<a href="https://commons.wikimedia.org/wiki/Category:Saint_Andrew_Mission_of_Athos_Monastery_in_Odessa"><b>Одесское подворье</b><span>Wikimedia Commons: здание подворья Андреевского скита в Одессе</span></a>
+<a href="https://azbyka.ru/palomnik/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B8%D1%82_(%D0%90%D1%84%D0%BE%D0%BD)"><b>Азбука паломника</b><span>Открытка около 1910 года и снимки скита</span></a>
+</div>
+<h3 id="ru-6b">6б. Современные фотографии и видео</h3>
+<div class="gal">
+<a href="http://www.pravoslavie.ru/109101.html"><b>«Сей рай»</b><span>Фоторепортаж В. Орлова, Православие.ру, 2017</span></a>
+<a href="https://pemptousia.com/photo/the-skete-of-saint-andrew-karyes-mount-athos/"><b>Pemptousia</b><span>Фотогалерея скита в Карее</span></a>
+<a href="https://www.newliturgicalmovement.org/2025/10/pictures-from-mt-athos-part-4-skete-of.html"><b>New Liturgical Movement</b><span>Интерьеры собора и фрески, 2025</span></a>
+</div>
+<div class="note">Изображения не встроены в страницу: публикационная среда не позволяет загружать внешние картинки, а снимки с сайтов выше защищены авторским правом. Ссылки ведут к оригиналам с указанием авторов и лицензий.</div>
+</div>
+<aside class="src"><h4>Об изображениях</h4><p>Иллюстрация в шапке и монограммы нарисованы для этого сайта.</p></aside>
+</div></section>
+
+<section class="band ch" id="ru-7"><div class="wrap"><div>
+<div class="num">Раздел 7</div>
+<h2>Святыни, апостол Андрей и Андреевские обители</h2>
+<h3>Апостол Андрей Первозванный</h3>
+<p>Андрей, брат апостола Петра, рыбак из Вифсаиды, первым из апостолов последовал за Христом, отчего назван Первозванным. По преданию, он проповедовал в Причерноморье, Малой Азии и Греции и принял мученическую кончину на кресте в Патрах. Константинопольская Церковь чтит его как своего основателя, а русская летопись (Повесть временных лет) сохранила предание о его пути по Днепру и благословении Киевских гор. В 1964 году Рим вернул в Патры главу апостола. Поэтому посвящение скита Андрею Первозванному соединило в себе Константинополь, Афон и Русь.</p>
+<h3>Святыни скита</h3>
+<p>Часть главы апостола Андрея в ковчеге московского мастера Н. Прудникова, в котором также хранятся частицы мощей около 70 святых; частицы мощей преподобных Сергия Радонежского и Серафима Саровского; икона Богородицы «Елеуса» IX–X веков, найденная замурованной в стене в Константинополе и принесённая в скит в 1898 году; список чудотворной иконы «В скорбех и печалех Утешение» над Царскими вратами собора.</p>
+<h3>Родственные обители и храмы</h3>
+<div class="gal">
+<a href="https://azbyka.ru/palomnik/%D0%A1%D0%BA%D0%B8%D1%82_%D0%B0%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D0%BB%D0%B0_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D1%8F_%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%B7%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_(%D0%90%D0%B3%D0%B0%D1%84%D0%BE%D0%BD%D0%BE%D0%B2_%D0%9B%D1%83%D0%B3)"><b>Скит апостола Андрея</b><span>Агафонов Луг, Александро-Невская лавра</span></a>
+<a href="https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C_(%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0)"><b>Андреевский монастырь</b><span>Москва, ставропигиальный мужской монастырь</span></a>
+<a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkie-obiteli-afona-i-elladskaja-tserkov-v-20-veke/3"><b>Бывшее подворье в Петербурге</b><span>Храм Благовещения, 5-я Рождественская ул. (ныне 5-я Советская)</span></a>
+<a href="https://azbyka.ru/palomnik/Подворье_Андреевского_скита_(Стамбул)"><b>Подворье в Стамбуле</b><span>Бывший храм апостола Андрея в Галате</span></a>
+<a href="https://stokhch.github.io/st-andrew-ru/"><b>Андреевские обители в России</b><span>stokhch.github.io/st-andrew-ru</span></a>
+</div>
+</div>
+<aside class="src"><h4>Источники раздела</h4><ol>
+<li><a href="https://orthochristian.com/109231.html">OrthoChristian: святыни скита</a></li>
+<li><a href="https://www.allovergreece.com/el/mount-athos-sketes/skiti-agiou-andrea-serai-agion-oros">AllOverGreece</a></li>
+<li><a href="http://www.pravoslavie.ru/109101.html">Православие.ру (2017)</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="ru-8"><div class="wrap"><div>
+<div class="num">Раздел 8</div>
+<h2>Контакты</h2>
+<div class="contact">
+<div><b>Свято-Андреевский скит</b>63086 Карея, Святая Гора Афон, Греция<br>Тел.: <span class="nowrap">+30 23770 23824</span><br>Факс: <span class="nowrap">+30 23770 23810</span><br>Сайт: skiti-agiou-andrea.com</div>
+<div><b>Монастырь Ватопед</b>Эл. почта: info@vatopedi.gr<br><a href="https://hospitality.vatopedi.gr/">Форма заявки на ночлег</a><br><a href="https://www.vatopedi.gr/en/epikinonia/">Страница контактов</a></div>
+<div><b>Бюро паломников Афона</b>Уранополи: <span class="nowrap">+30 23770 71421</span><br>Салоники: <span class="nowrap">+30 2310 833733</span></div>
+</div>
+<p class="note">Телефоны скита взяты из справочника AllOverGreece; перед поездкой их стоит проверить.</p>
+</div><aside class="src"><h4>Источники</h4><ol><li><a href="https://www.allovergreece.com/el/mount-athos-sketes/skiti-agiou-andrea-serai-agion-oros">AllOverGreece</a></li><li><a href="https://www.vatopedi.gr/en/epikinonia/">vatopedi.gr</a></li><li><a href="https://athos.guide/en/pilgrims/info-for-pilgrims">athos.guide</a></li></ol></aside>
+</div></section>
+</div>
+<div class="l el" lang="el">
+<nav class="toc" aria-label="Ενότητες"><div class="scroll">
+<a href="#el-1">1. Ιστορία</a><a href="#el-2">2. Δικαίοι</a><a href="#el-3">3. Πρόσωπα</a><a href="#el-4">4. Σήμερα</a><a href="#el-5">5. Αρχείο</a><a href="#el-6">6. Φωτογραφίες</a><a href="#el-7">7. Κειμήλια και μονές</a><a href="#el-8">8. Επικοινωνία</a>
+</div></nav>
+
+<section class="band ch" id="el-1"><div class="wrap"><div>
+<div class="num">Ενότητα 1</div>
+<h2>Ιστορία της Σκήτης</h2>
+<ol class="timeline">
+<li><span class="y">1057</span><span>Πρώτη μνεία της Μονής του Ξύστρη (Ξέστου) στη θέση της σκήτης</span></li>
+<li><span class="y">1651</span><span>Ο Πατριάρχης Αθανάσιος Γ΄ Πατελλάρος εγκαθίσταται στο κελλί του Αγίου Αντωνίου</span></li>
+<li><span class="y">1761</span><span>Ο Πατριάρχης Σεραφείμ Β΄ χτίζει το τριώροφο «Σεράι» με ναό του Αποστόλου Ανδρέα</span></li>
+<li><span class="y">1841</span><span>Οι μοναχοί Βησσαρίων και Βαρσανούφιος αγοράζουν το κελλί από το Βατοπαίδι</span></li>
+<li><span class="y">1849</span><span>22 Οκτωβρίου: πανηγυρικά εγκαίνια της σκήτης</span></li>
+<li><span class="y">1900</span><span>Εγκαίνια του Κυριακού του Αγίου Ανδρέα</span></li>
+<li><span class="y">1913</span><span>Απομάκρυνση των ονοματολατρών από το Άγιον Όρος</span></li>
+<li><span class="y">1926</span><span>Ο Καταστατικός Χάρτης κυρώνεται με ελληνικό νόμο: όλοι οι μοναχοί γίνονται Έλληνες υπήκοοι</span></li>
+<li><span class="y">1958</span><span>Πυρκαγιά καταστρέφει τη δυτική πτέρυγα και τη βιβλιοθήκη</span></li>
+<li><span class="y">1971–1975</span><span>Θάνατος των τελευταίων Ρώσων μοναχών· η σκήτη ερημώνει</span></li>
+<li><span class="y">1992</span><span>Εγκατάσταση ελληνόφωνης αδελφότητας από το Βατοπαίδι</span></li>
+</ol>
+
+<h3>1α. Το Άγιον Όρος πριν από τον 19ο αιώνα και το κελλί του Αγίου Αντωνίου</h3>
+<p>Το Άγιον Όρος, η ανατολική χερσόνησος της Χαλκιδικής, φιλοξενεί μοναχούς ήδη από τον 9ο αιώνα. Το 963 ο Όσιος Αθανάσιος ο Αθωνίτης ίδρυσε τη Μεγίστη Λαύρα, το πρώτο μεγάλο κοινόβιο, και ακολούθησαν τον 10ο και 11ο αιώνα το Ιβήρων, το Βατοπαίδι, το Ζωγράφου, το Χιλανδαρίου και άλλες μονές, ανάμεσά τους και ρωσική μονή (του Ξυλουργού, αργότερα του Αγίου Παντελεήμονος). Μετά την Άλωση του 1453 το Όρος πέρασε στην οθωμανική κυριαρχία, διατηρώντας όμως την αυτοδιοίκησή του μέσω του Πρωτάτου στις Καρυές και την προστασία ορθόδοξων ηγεμόνων, μεταξύ των οποίων και των τσάρων της Μόσχας.</p>
+<p>Στη θέση της σκήτης, λίγα λεπτά βόρεια των Καρυών, υπήρχε η Μονή του Ξύστρη (Ξέστου), που μνημονεύεται πρώτη φορά το 1057. Κατά τις ελληνικές πηγές παρήκμασε τον 15ο αιώνα από πειρατικές επιδρομές. Αργότερα υπήρξε εδώ κελλί του Αγίου Αντωνίου του Μεγάλου, που ανήκε στο Πρωτάτο και από το 1661 στη Μονή Βατοπαιδίου.</p>
+<p>Το κελλί συνδέεται με δύο πρώην Οικουμενικούς Πατριάρχες (βλ. ενότητα 2). Γύρω στο 1651 εγκαταστάθηκε εδώ ο Αθανάσιος Γ΄ Πατελλάρος. Το 1761 (κατ' άλλους το 1768) ο Πατριάρχης Σεραφείμ Β΄ έχτισε στη θέση του παλαιού κελλιού τριώροφο κτήριο, με ναό του Αποστόλου Ανδρέα και του Αγίου Αντωνίου στο ισόγειο και ναό της Σκέπης της Θεοτόκου στον όροφο. Οι ντόπιοι το ονόμασαν «Σεράι», δηλαδή παλάτι. Μετά την αναχώρηση του Σεραφείμ για τη Ρωσία το κελλί επέστρεψε στο Βατοπαίδι και ερήμωσε.</p>
+<div class="note"><b>Διαφορές στις πηγές.</b> Η αγγλική Βικιπαίδεια αποδίδει το πρώτο κτήριο στον Πατριάρχη Αθανάσιο Β΄ (μέσα 15ου αιώνα), ενώ οι ρωσικές πηγές και το Βατοπαίδι στον Αθανάσιο Γ΄ Πατελλάρο (17ος αιώνας). Το κτήριο του Σεραφείμ Β΄ χρονολογείται άλλοτε στο 1761 και άλλοτε στο 1768.</div>
+
+<h3>1β. Τα πρώτα χρόνια της σκήτης, 1839–1855 (κατά το Χρονικό)</h3>
+<p>Οι ιδρυτές, οι σχημομόναχοι Βησσαρίων (Τολματσώφ, γενν. 1808, έμπορος από την Τούλα) και Βαρσανούφιος (Βαβίλωφ, †1850), ασκήτευαν στο Όρος από τα τέλη της δεκαετίας του 1820. Κατά το Χρονικό έζησαν στη Μονή Ιβήρων, στα κελλιά της Μεταμορφώσεως και της Αγίας Τριάδος και στη Σκήτη του Προφήτη Ηλία, αναζητώντας τόπο για ρωσικό κοινόβιο, και στα τέλη της δεκαετίας του 1830 στράφηκαν στο ερειπωμένο Σεράι.</p>
+<p>Το 1841 αγόρασαν το κελλί από το Βατοπαίδι και συγκέντρωσαν περίπου είκοσι Ρώσους μοναχούς. Από το 1842, με την υποστήριξη του αυτοκράτορα Νικολάου Α΄, τα κτήρια επεκτάθηκαν. Το 1845 ο Μέγας Δούκας Κωνσταντίνος Νικολάγιεβιτς επισκέφθηκε το Όρος και άρχισαν διαπραγματεύσεις για την ανύψωση του κελλιού σε σκήτη. Κύριος μεσολαβητής ήταν ο θρησκευτικός συγγραφέας Αντρέι Νικολάγιεβιτς Μουράβιεφ, που έλαβε τον τίτλο του κτήτορα.</p>
+<p>Το 1849 το Βατοπαίδι συμφώνησε, παραχωρώντας στη σκήτη το δικαίωμα να εκλέγει δικαίο και να έχει δική της σφραγίδα, και της παρέδωσε ομολογία (καταστατικό). Ο Πατριάρχης Άνθιμος Δ΄ εξέδωσε σιγίλιο. Στις 22 Οκτωβρίου 1849 έγιναν τα εγκαίνια: ο Μητροπολίτης Αδριανουπόλεως Γρηγόριος, που ζούσε στο Βατοπαίδι, χειροθέτησε τον Βησσαρίωνα ηγούμενο και παρέδωσε στη σκήτη την εικόνα του Πατριάρχη Αθανασίου «Παραμυθία στις θλίψεις και τις λύπες». Ο Βαρσανούφιος εκοιμήθη λίγο αργότερα, το 1850.</p>
+<p>Το Χρονικό περιγράφει λεπτομερώς αυτά τα χρόνια: οικοδομικές εργασίες, εράνους στη Ρωσία, αλληλογραφία με ευεργέτες. Ανάμεσα στους αλληλογράφους ήταν ο Μουράβιεφ, ο αρχαιολόγος Πιοτρ Σεβαστιάνωφ, ο συγγραφέας Κωνσταντίν Λεόντιεφ και αργότερα ο Άγιος Ιωάννης της Κρονστάνδης. Το πρώτο μέρος φτάνει ως το 1863 και περιλαμβάνει την κοίμηση του Βησσαρίωνος το 1862.</p>
+<div class="note"><b>Για το Χρονικό.</b> Το «Χρονικό της Σκήτης του Αγίου Ανδρέα στο Άγιον Όρος» εκδόθηκε το 1911· οι επιμελητές της νέας έκδοσης ονομάζουν κύριο συγγραφέα τον ιεροσχημομόναχο Αντώνιο (Μπουλάτοβιτς). Δεύτερη, επαυξημένη έκδοση, «Πρώτο μέρος: 1841–1863», κυκλοφόρησε το 2024 (Άγιον Όρος: Βατοπαίδι· Μόσχα: Staraya Basmannaya· επιστημονική επιμέλεια Μ. Γ. Ταλαλάι· 308 σ. + XXIV σ. εικόνων). Το κείμενο ελέγχθηκε και σχολιάστηκε με βάση το «Ρωσικό Αρχείο της Σκήτης του Αγίου Ανδρέα» που φυλάσσεται στο Βατοπαίδι.</div>
+
+<h3>1γ. Η ακμή ως το 1917 και τα μετόχια</h3>
+<p>Μετά τον Βησσαρίωνα τη σκήτη διοίκησε επί 25 χρόνια ο αρχιμανδρίτης Θεοδώρητος. Επί των ημερών του θεμελιώθηκε το 1867 το Κυριακό, παρουσία του Μεγάλου Δούκα Αλεξέι Αλεξάντροβιτς, χτίστηκαν πτέρυγες και ιδρύθηκαν μετόχια. Ο δικαίος Ιωσήφ (Μπελιάεφ) ολοκλήρωσε το έργο: στις 16 Ιουλίου 1900 το Κυριακό του Αποστόλου Ανδρέα εγκαινίασαν ο Πατριάρχης Ιωακείμ Γ΄ και ο επίσκοπος Βολοκολάμσκ Αρσένιος (Σταντνίτσκι), παρουσία του Ρώσου υπουργού Ναυτικών Α. Α. Μπιρίλιοφ και του πρέσβη Ι. Α. Ζινόβιεφ.</p>
+<p>Το Κυριακό, σε σχέδια του Πετρουπολίτη αρχιτέκτονα Μ. Α. Σουρούποφ, θεωρείται ο μεγαλύτερος ναός του Αγίου Όρους και από τους μεγαλύτερους των Βαλκανίων: περίπου 60 μ. μήκος, 30 μ. πλάτος, 29 μ. ύψος, από γρανίτη, με 150 παράθυρα. Το καμπαναριό ύψους 37 μ. είχε 25 καμπάνες, η μεγαλύτερη περίπου 5 τόνων. Το επίχρυσο ξυλόγλυπτο τέμπλο κατασκευάστηκε στην Οδησσό. Η σκήτη είχε 14 έως 18 ναούς και παρεκκλήσια, νοσοκομείο, αγιογραφικό και φωτογραφικό εργαστήριο, τυπογραφείο, φαρμακείο και σιδηρουργείο.</p>
+<p>Η αδελφότητα μεγάλωσε γρήγορα: περίπου 500 άτομα (μαζί με τα μετόχια) το 1906 και περίπου 700 ως το 1914. Η σκήτη εξέδιδε μηνιαίο περιοδικό που τυπωνόταν στην Οδησσό.</p>
+<p><b>Μετόχια.</b> Η σκήτη είχε μετόχια στην Κωνσταντινούπολη (με ναό του Αγίου Ανδρέα), στη Θεσσαλονίκη, στην Οδησσό (με ναό του Αγίου Σεργίου του Ράντονεζ), στο Ροστόφ, στο Ταγκανρόγκ και στην Αγία Πετρούπολη, καθώς και κτήμα στην Καβάλα. Το μετόχι της Πετρούπολης με τον ναό του Ευαγγελισμού χτίστηκε το 1889–1892 σε σχέδια του Ν. Ν. Νικόνοφ· ο πεντάτρουλος διώροφος ναός χωρούσε περίπου 1.500 πιστούς και ο κύριος ναός εγκαινιάστηκε στις 22 Οκτωβρίου 1892. Ενορίτης του ήταν ο Ιννοκέντιος Σιμπιριακόφ (ενότητα 3α).</p>
+<p>Το 1912–1913 η σκήτη βρέθηκε στο κέντρο της έριδας της ονοματολατρίας (ενότητα 3β). Τον Ιανουάριο του 1913 οι οπαδοί της εξέλεξαν δικαίο τον μοναχό Δαβίδ στη θέση του Ιερωνύμου· το καλοκαίρι του 1913, μετά την άφιξη ρωσικών πλοίων, πάνω από 600 ονοματολάτρες μεταφέρθηκαν στην Οδησσό, περίπου 185 από τη σκήτη.</p>
+
+<h3>1δ. Παρακμή, «εξελληνισμός» του Όρους και ερήμωση (1917–1992)</h3>
+<p>Η Επανάσταση του 1917 διέκοψε τη ροή προσκυνητών, δωρεών και δοκίμων από τη Ρωσία. Τα μετόχια σε Κωνσταντινούπολη, Οδησσό, Πετρούπολη, Ροστόφ και Ταγκανρόγκ χάθηκαν ή έκλεισαν στις αρχές της δεκαετίας του 1920 και το κτήμα της Καβάλας αφαιρέθηκε το 1923–1924. Το μετόχι της Πετρούπολης έκλεισε το 1933, οι μοναχοί συνελήφθησαν και εξορίστηκαν και το κτήριο δόθηκε σε αρχείο, που το στεγάζει ως σήμερα.</p>
+<p>Μετά το 1912 το Άγιον Όρος εντάχθηκε στην Ελλάδα. Ο Καταστατικός Χάρτης του 1924, που κυρώθηκε με νόμο στις 10 Σεπτεμβρίου 1926, όρισε ότι όλοι οι αγιορείτες μοναχοί είναι Έλληνες υπήκοοι· οι αλλοδαποί αποκτούσαν ιθαγένεια μόνο μετά από δέκα χρόνια στο Όρος και καταργήθηκαν τα παλαιότερα προνόμια των σλαβικών μονών. Από τα μέσα της δεκαετίας του 1920 οι ελληνικές αρχές ουσιαστικά έπαψαν να δέχονται Ρώσους που ήθελαν να μονάσουν στο Όρος. Ο ιστορικός Μ. Β. Σκαρόφσκι χαρακτηρίζει αυτή την πολιτική σκόπιμο περιορισμό του μη ελληνικού, κυρίως ρωσικού, μοναχισμού. Κατά τα στοιχεία του, οι Ρώσοι μοναχοί μειώθηκαν από περίπου 5.000 το 1912 σε 2.110 το 1920 και περίπου 700 το 1938. Στη σκήτη ζούσαν περίπου 150 το 1920, περίπου 100 το 1929 και 85 το 1938.</p>
+<p>Μετά τον Β΄ Παγκόσμιο Πόλεμο η είσοδος από την ΕΣΣΔ σχεδόν αποκλείστηκε. Τον Ιούλιο του 1958 πυρκαγιά κατέστρεψε τη δυτική πτέρυγα και τη βιβλιοθήκη με ελληνικά και σλαβικά χειρόγραφα. Το 1962 είχαν απομείνει έξι μοναχοί. Ο τελευταίος δικαίος, ο σχημα-αρχιμανδρίτης Μιχαήλ, εκοιμήθη το 1965 και δεν εξελέγη διάδοχος. Οι ελληνικές πηγές αναφέρουν ως τελευταίο Ρώσο μοναχό τον Σαμψών (†1971)· οι ρωσικές «Μοναχολογίες» λένε ότι μετακινήθηκε στον Άγιο Παντελεήμονα το 1969 και ότι τελευταίος ένοικος ήταν ο ιεροδιάκονος Συμεών (†1975). Η σκήτη πέρασε υπό την άμεση διοίκηση του Βατοπαιδίου και έμεινε έρημη περίπου είκοσι χρόνια. Από το 1953 σε μία πτέρυγά της στεγαζόταν η Αθωνιάδα Εκκλησιαστική Ακαδημία.</p>
+
+<h3>1ε. Η ελληνόφωνη αδελφότητα και η αναγέννηση (από το 1992)</h3>
+<p>Το 1990 το Βατοπαίδι επανήλθε στο κοινοβιακό σύστημα υπό τον ηγούμενο Εφραίμ και τον Γέροντα Ιωσήφ τον Βατοπαιδινό. Το 1992 ελληνόφωνη αδελφότητα από το Βατοπαίδι εγκαταστάθηκε στη σκήτη και το 2001 προσχώρησαν νέοι μοναχοί. Σήμερα ζουν εκεί περίπου είκοσι μοναχοί, ανάμεσά τους μερικοί ρωσόφωνοι. Η αδελφότητα φροντίζει τις εικόνες και τα κτήρια και στη σκήτη λειτουργεί εργαστήριο συντήρησης.</p>
+<p>Η αποκατάσταση του τεράστιου συγκροτήματος δεν έχει ολοκληρωθεί. Ρεπορτάζ του Pravoslavie.ru (2017) σημειώνει ότι οι περισσότεροι από τους 18 ναούς των αρχών του 20ού αιώνα έχουν χάσει τον διάκοσμό τους, ότι οι προεπαναστατικές καμπάνες δεν έχουν αναρτηθεί ξανά και ότι ακέραια σώζονται μόνο το παλαιό ελληνικό κυριακό και ο κάτω ναός της Σκέπης. Το Κυριακό με το τέμπλο της Οδησσού λειτουργεί και δέχεται προσκυνητές.</p>
+</div>
+<aside class="src"><h4>Πηγές</h4><ol>
+<li><a href="https://www.vatopedi.gr/en/agion-oros/i-skiti-tou-agiou-andreou-serai/">Ι. Μ. Βατοπαιδίου: Η Σκήτη του Αγίου Ανδρέου</a></li>
+<li><a href="https://www.allovergreece.com/el/mount-athos-sketes/skiti-agiou-andrea-serai-agion-oros">AllOverGreece: Σκήτη Αγίου Ανδρέα</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Skete_of_Saint_Andrew">Wikipedia</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B8%D1%82_(%D0%90%D1%84%D0%BE%D0%BD)">Ρωσική Βικιπαίδεια</a></li>
+<li><a href="https://oldbasman.ru/magazin-2/product/letopis-svyato-andreevskogo-skita-na-afone-pervaya-chast-1841-1863">Χρονικό, Α΄ μέρος (2024)</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkie-obiteli-afona-i-elladskaja-tserkov-v-20-veke/1">Μ. Β. Σκαρόφσκι (ρωσ.)</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkij-afon-xix-xx-vekov-monahologii-obitelej-na-afone-tom-3/1">Μοναχολογίες, τ. 3 (ρωσ.)</a></li>
+<li><a href="http://www.pravoslavie.ru/109101.html">Pravoslavie.ru (2017)</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="el-2"><div class="wrap"><div>
+<div class="num">Ενότητα 2</div>
+<h2>Ηγούμενοι και δικαίοι</h2>
+<p>Ως το 1841 το κελλί του Αγίου Αντωνίου ανήκε στο Πρωτάτο και έπειτα στο Βατοπαίδι και το διοικούσαν γέροντες που αυτά όριζαν· πέρα από τους δύο πατριάρχες, τα ονόματά τους δεν σώζονται στις διαθέσιμες πηγές. Από το 1849 ως το 1965 τη σκήτη διοικούσαν δικαίοι εκλεγμένοι από την αδελφότητα· από το 1992 διοικείται από τη Μονή Βατοπαιδίου.</p>
+<h3>Δύο Οικουμενικοί Πατριάρχες στο κελλί του Αγίου Αντωνίου</h3>
+<div class="people">
+<div class="person"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#163a3f"/><circle cx="28" cy="28" r="23" fill="none" stroke="#d9a845"/><text x="28" y="35" text-anchor="middle" font-family="Alegreya" font-size="20" fill="#f1efe6">ΑΠ</text></svg><div><b>Αθανάσιος Γ΄ Πατελλάρος</b><span class="y">περ. 1597 – 1654</span><br>Κρητικός, ανήλθε δύο φορές για λίγο στον θρόνο της Κωνσταντινουπόλεως (1634 και 1652). Γύρω στο 1651 επέλεξε για διαμονή του το κελλί του Αγίου Αντωνίου. Αργότερα πήγε στη Μολδαβία και στη Μόσχα και εκοιμήθη το 1654 στη Μονή Μεταμορφώσεως Μγκαρ κοντά στο Λούμπνι. Τιμάται ως Άγιος Αθανάσιος ο Καθήμενος. Η εικόνα του «Παραμυθία στις θλίψεις και τις λύπες» έγινε το κύριο κειμήλιο της σκήτης.</div></div>
+<div class="person"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#163a3f"/><circle cx="28" cy="28" r="23" fill="none" stroke="#d9a845"/><text x="28" y="35" text-anchor="middle" font-family="Alegreya" font-size="20" fill="#f1efe6">ΣΒ</text></svg><div><b>Σεραφείμ Β΄ ο Ανίνας</b><span class="y">πατριάρχης 1757–1761, †1779</span><br>Ηπειρώτης. Μετά την καθαίρεσή του αποσύρθηκε στο Όρος, απέκτησε το κελλί και το 1761 (ή 1768) έχτισε το Σεράι με ναό του Αγίου Ανδρέα. Στον ρωσοτουρκικό πόλεμο του 1768–1774 υποστήριξε το αντιοθωμανικό κίνημα, έφυγε για τη Ρωσία και εκοιμήθη στην ίδια μονή Μγκαρ όπου αναπαυόταν ο Αθανάσιος.</div></div>
+</div>
+<h3>Δικαίοι της ρωσικής σκήτης</h3>
+<table class="stack"><thead><tr><th>Δικαίος</th><th>Έτη</th><th>Σημειώσεις</th></tr></thead><tbody>
+<tr><td>Ιεροσχημομόναχος Βησσαρίων (Τολματσώφ)</td><td class="y">1849–1862</td><td>Γενν. 1808, έμπορος από την Τούλα, στο Όρος από το 1829, ιδρυτής της σκήτης. †26 Απριλίου 1862.</td></tr>
+<tr><td>Αρχιμανδρίτης Θεοδώρητος (Κρεστόβνικοφ)</td><td class="y">1862–1887</td><td>Γενν. 1822, στο Όρος από το 1843. Θεμελίωσε το Κυριακό και ίδρυσε τα μετόχια.</td></tr>
+<tr><td>Ιεροσχημομόναχος Θεόκλητος (Πόζντνεεφ)</td><td class="y">1887–1891</td><td>Γενν. 1833, στο Όρος από το 1868.</td></tr>
+<tr><td>Αρχιμανδρίτης Ιωσήφ (Μπελιάεφ)</td><td class="y">1891/92–1908</td><td>Γενν. 1846. Ολοκλήρωσε και εγκαινίασε το Κυριακό. †7 Ιουνίου 1908.</td></tr>
+<tr><td>Αρχιμανδρίτης Ιερώνυμος (Σίλιν)</td><td class="y">1908–1920</td><td>Γενν. 1866, πολέμιος της ονοματολατρίας· το 1913 εκτοπίστηκε για λίγο από την εκλογή του Δαβίδ και αποκαταστάθηκε. †10 Ιανουαρίου 1920.</td></tr>
+<tr><td>Σχημα-αρχιμανδρίτης Μητροφάνης (Στσερμπάκοφ)</td><td class="y">1920–1949</td><td>Γενν. 1874, στη σκήτη από το 1897, προϊστάμενος του μετοχίου της Πετρούπολης 1911–1915.</td></tr>
+<tr><td>Σχημα-αρχιμανδρίτης Μιχαήλ (Ντμίτριεφ)</td><td class="y">1949–1965</td><td>Γενν. 1887, στη σκήτη από το 1911. Ο τελευταίος δικαίος της ρωσικής σκήτης.</td></tr>
+<tr><td>Διοίκηση Βατοπαιδίου</td><td class="y">1965/1971–1992</td><td>Δεν εξελέγη δικαίος· η σκήτη ερήμωσε.</td></tr>
+<tr><td>Αρχιμανδρίτης Εφραίμ (Κουτσού), ηγούμενος Βατοπαιδίου</td><td class="y">από 1992</td><td>Επί των ημερών του εγκαταστάθηκε η ελληνόφωνη αδελφότητα.</td></tr>
+</tbody></table>
+<div class="note">Τα έτη του Ιωσήφ διαφέρουν: οι Μοναχολογίες δίνουν 1892–1908, η ρωσική Βικιπαίδεια ως το 1913. Δεν βρέθηκαν πορτρέτα με ελεύθερη άδεια, γι' αυτό χρησιμοποιούνται μονογράμματα.</div>
+</div>
+<aside class="src"><h4>Πηγές</h4><ol><li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkij-afon-xix-xx-vekov-monahologii-obitelej-na-afone-tom-3/1">Μοναχολογίες, τ. 3 (ρωσ.)</a></li><li><a href="https://www.vatopedi.gr/en/agion-oros/i-skiti-tou-agiou-andreou-serai/">Ι. Μ. Βατοπαιδίου</a></li></ol></aside>
+</div></section>
+
+<section class="band ch" id="el-3"><div class="wrap"><div>
+<div class="num">Ενότητα 3</div>
+<h2>Εξέχοντα πρόσωπα της σκήτης</h2>
+<h3>3α. Σχημομόναχος Ιννοκέντιος (Σιμπιριακόφ), κτήτορας</h3>
+<p>Ο Ιννοκέντιος Μιχαήλοβιτς Σιμπιριακόφ γεννήθηκε στις 30 Οκτωβρίου 1860 στο Ιρκούτσκ, σε οικογένεια εμπόρων. Ο πατέρας του ανακάλυψε χρυσό στη λεκάνη του Μποντάιμπο. Ορφανός από μικρός, κληρονόμησε στα δεκατέσσερα τεράστια περιουσία. Σπούδασε στην Πετρούπολη και διέθεσε τα χρήματά του στην παιδεία: στα Ανώτερα Γυναικεία Μαθήματα και στο Γυναικείο Ιατρικό Ινστιτούτο, σε βιβλιοθήκες και μουσεία της Σιβηρίας, σε επιστημονικές εκδόσεις, σε φοιτητές και εργάτες των ορυχείων. Συγγενείς του επιχείρησαν να τον κηρύξουν ψυχικά ασθενή επειδή μοίραζε την περιουσία του.</p>
+<p>Ήταν ενορίτης του μετοχίου της σκήτης στην Πετρούπολη, όπου στις 1 Οκτωβρίου 1896 εκάρη ρασοφόρος· έπειτα ήρθε στο Όρος και το 1899 έλαβε το μεγάλο σχήμα με το όνομα Ιννοκέντιος. Κατά τον Μ. Β. Σκαρόφσκι δώρισε περίπου 2,4 εκατομμύρια ρούβλια για την ολοκλήρωση του μετοχίου της Πετρούπολης και του Κυριακού του Αγίου Ανδρέα, καθώς και για πτέρυγα νοσοκομείου. Η σκήτη τον τιμά ως κτήτορα. Εκοιμήθη στις 6 Νοεμβρίου 1901 και ετάφη στη σκήτη· η κάρα του φυλάσσεται στο οστεοφυλάκιο.</p>
+<h3>3β. Ιεροσχημομόναχος Αντώνιος (Μπουλάτοβιτς), συγγραφέας του Χρονικού</h3>
+<p>Ο Αλεξάντρ Μπουλάτοβιτς γεννήθηκε στις 26 Σεπτεμβρίου 1870 στο Ορέλ. Αποφοίτησε από το Λύκειο Αλεξάνδρου (1891) και υπηρέτησε στους Ουσάρους της Φρουράς. Το 1896–1899 βρέθηκε στην Αιθιοπία με αποστολή του Ερυθρού Σταυρού, έγινε έμπιστος του αυτοκράτορα Μενελίκ Β΄, ήταν ο πρώτος Ευρωπαίος που διέσχισε και περιέγραψε την Κάφα και τιμήθηκε από τη Ρωσική Γεωγραφική Εταιρεία. Το 1900 πολέμησε στην Κίνα. Το 1903, με τη συμβουλή του Αγίου Ιωάννη της Κρονστάνδης, άφησε τον στρατό και έγινε μοναχός στο Όρος με το όνομα Αντώνιος· αργότερα έγινε ιεροσχημομόναχος και έζησε στη Σκήτη του Αγίου Ανδρέα.</p>
+<p><b>Το Χρονικό.</b> Κατά τους επιμελητές της έκδοσης του 2024, ο Μπουλάτοβιτς ήταν ο κύριος συγγραφέας του Χρονικού που εκδόθηκε το 1911. Εργάστηκε με το αρχείο της σκήτης, και χάρη στο κείμενό του τα χρόνια της ίδρυσης 1841–1863 είναι γνωστά με λεπτομέρεια.</p>
+<p><b>Ονοματολατρία.</b> Το 1912, κατόπιν αιτήματος του δικαίου Ιερωνύμου, ο Μπουλάτοβιτς αξιολόγησε το βιβλίο του σχημομονάχου Ιλαρίωνος «Στα όρη του Καυκάσου». Αρχικά θεώρησε εσφαλμένη τη διδασκαλία για τη θεότητα του Ονόματος του Θεού, έπειτα άλλαξε γνώμη και έγινε ηγέτης του κινήματος, εκδίδοντας την «Απολογία της πίστεως στο Όνομα του Θεού και στο Όνομα Ιησούς» (1913). Η Ρωσική Σύνοδος και το Οικουμενικό Πατριαρχείο καταδίκασαν τη διδασκαλία και το καλοκαίρι του 1913 οι ονοματολάτρες απομακρύνθηκαν βίαια από το Όρος. Ο Μπουλάτοβιτς είχε φύγει ήδη τον Φεβρουάριο του 1913 και δεν επέστρεψε. Στον Α΄ Παγκόσμιο Πόλεμο υπηρέτησε ως στρατιωτικός ιερέας. Σκοτώθηκε από ληστές στις 5–6 Δεκεμβρίου 1919 στη Λουτσίκοβκα, υπερασπιζόμενος μια γυναίκα.</p>
+</div>
+<aside class="src"><h4>Πηγές</h4><ol><li><a href="https://azbyka.ru/fiction/blagotvoritel-innokentij-sibiryakov-tatyana-shoroxova/">Τ. Σοροχόβα (ρωσ.)</a></li><li><a href="https://en.wikipedia.org/wiki/Alexander_Bulatovich">Wikipedia: Alexander Bulatovich</a></li><li><a href="https://oldbasman.ru/magazin-2/product/letopis-svyato-andreevskogo-skita-na-afone-pervaya-chast-1841-1863">Χρονικό (2024)</a></li></ol></aside>
+</div></section>
+
+<section class="band ch" id="el-4"><div class="wrap"><div>
+<div class="num">Ενότητα 4</div>
+<h2>Η σημερινή ζωή της σκήτης</h2>
+<h3>4α. Η σκήτη ως εξάρτημα του Βατοπαιδίου</h3>
+<p>Στο Άγιον Όρος υπάρχουν 20 κυρίαρχες μονές· μόνο αυτές κατέχουν γη και εκπροσωπούνται στην Ιερά Κοινότητα. Οι σκήτες και τα κελλιά ανήκουν σε μία από αυτές και υπάγονται σε αυτήν. Η Σκήτη του Αγίου Ανδρέα βρίσκεται σε γη του Βατοπαιδίου, και η μονή ορίζει τη διοίκησή της και αποφασίζει για την περιουσία, τις επισκευές και την υποδοχή μοναχών. Η σκήτη είναι κοινοβιακή και πανηγυρίζει στις 13 Δεκεμβρίου (30 Νοεμβρίου κατά το παλαιό ημερολόγιο, που τηρεί το Άγιον Όρος). Σε μία πτέρυγά της στεγάζεται η Αθωνιάδα Εκκλησιαστική Ακαδημία.</p>
+<h3>4β. Η Μονή Βατοπαιδίου</h3>
+<p>Το Βατοπαίδι ιδρύθηκε το δεύτερο μισό του 10ου αιώνα από τρεις μαθητές του Οσίου Αθανασίου του Αθωνίτη από την Αδριανούπολη και κατέχει τη δεύτερη θέση στην ιεραρχία των αγιορειτικών μονών μετά τη Μεγίστη Λαύρα. Φυλάσσει την Αγία Ζώνη της Θεοτόκου, την κάρα του Αγίου Ιωάννη του Χρυσοστόμου και επτά θαυματουργές εικόνες· η βιβλιοθήκη του έχει περίπου 2.000 χειρόγραφα και 35.000 έντυπα. Το 1990 έγινε κοινόβιο· σήμερα έχει πάνω από 120 μοναχούς με ηγούμενο τον αρχιμανδρίτη Εφραίμ. Στο Βατοπαίδι ανήκουν οι σκήτες του Αγίου Ανδρέα και του Αγίου Δημητρίου και αρκετά κελλιά.</p>
+<h3>4γ. Επίσκεψη προσκυνητών</h3>
+<p>Στο Άγιον Όρος επιτρέπεται η είσοδος μόνο σε άνδρες. Απαιτείται διαμονητήριο από το Γραφείο Προσκυνητών (Ουρανούπολη <span class="nowrap">+30 23770 71421</span>, Θεσσαλονίκη <span class="nowrap">+30 2310 833733</span>)· οι ημερήσιες άδειες είναι περιορισμένες και κλείνονται εκ των προτέρων. Από την Ουρανούπολη το πλοίο πηγαίνει στη Δάφνη και από εκεί λεωφορείο στις Καρυές. Η σκήτη απέχει περίπου 500 μ. από τις Καρυές. Η διανυκτέρευση κανονίζεται εκ των προτέρων μέσω του Βατοπαιδίου (φόρμα φιλοξενίας στον ιστότοπο) ή τηλεφωνικά με τη σκήτη.</p>
+<h3>4δ. Οικουμενικό Πατριαρχείο και Ρωσική Εκκλησία από τη δεκαετία του 2010</h3>
+<p>Οι σχέσεις Μόσχας και Κωνσταντινούπολης επιδεινώθηκαν τη δεκαετία του 2010 εξαιτίας ζητημάτων πρωτείου, της Αγίας και Μεγάλης Συνόδου της Κρήτης το 2016 (στην οποία η Ρωσική Εκκλησία δεν συμμετείχε) και κυρίως της Ουκρανίας. Στις 11 Οκτωβρίου 2018 η Σύνοδος του Οικουμενικού Πατριαρχείου ήρε τα αναθέματα δύο μη αναγνωρισμένων ουκρανικών εκκλησιών και προχώρησε στη χορήγηση αυτοκεφαλίας· τον Ιανουάριο του 2019 ο Πατριάρχης Βαρθολομαίος υπέγραψε τον Τόμο της Ορθόδοξης Εκκλησίας της Ουκρανίας.</p>
+<p>Στις 15 Οκτωβρίου 2018 η Σύνοδος της Ρωσικής Εκκλησίας στο Μινσκ έκρινε αδύνατη τη συνέχιση της ευχαριστιακής κοινωνίας με την Κωνσταντινούπολη. Οι πιστοί της δεν μπορούν να κοινωνούν ή να μετέχουν στα μυστήρια σε ναούς του Οικουμενικού Πατριαρχείου, και στο Άγιον Όρος, αν και δεν τους απαγορεύεται να το επισκέπτονται ως προσκυνητές. Η Ρωσική Εκκλησία θεωρεί τις ενέργειες του Πατριάρχη Βαρθολομαίου εισβολή στο κανονικό της έδαφος και εχθρική πολιτική· το Φανάρι τις θεωρεί άσκηση των δικαιωμάτων της Μητέρας Εκκλησίας. Από το 2022 το ρήγμα βάθυνε, καθώς ο Πατριάρχης Βαρθολομαίος καταδικάζει τον πόλεμο της Ρωσίας κατά της Ουκρανίας και τη στάση της ηγεσίας της Ρωσικής Εκκλησίας.</p>
+</div>
+<aside class="src"><h4>Πηγές</h4><ol><li><a href="https://en.wikipedia.org/wiki/Vatopedi">Wikipedia: Vatopedi</a></li><li><a href="https://athos.guide/en/pilgrims/info-for-pilgrims">athos.guide</a></li><li><a href="https://lenta.ru/news/2018/10/15/no_pray/">Lenta.ru (ρωσ.)</a></li></ol></aside>
+</div></section>
+
+<section class="band ch" id="el-5"><div class="wrap"><div>
+<div class="num">Ενότητα 5</div>
+<h2>Το αρχείο της σκήτης</h2>
+<p>Η σκήτη διατηρούσε εκτεταμένη αλληλογραφία με ιεράρχες, μοναχούς, μέλη της αυτοκρατορικής οικογένειας και απλούς δωρητές από όλη τη Ρωσική Αυτοκρατορία. Το αρχείο σώθηκε από την πυρκαγιά του 1958 που κατέστρεψε τη βιβλιοθήκη. Όταν η σκήτη ερήμωσε, τα έγγραφα έμειναν στο Βατοπαίδι· το «Ρωσικό Αρχείο της Σκήτης του Αγίου Ανδρέα» φυλάσσεται σήμερα στη μονή και έχει ταξινομηθεί από την αδελφότητα. Περιλαμβάνει χειρόγραφα, διαχειριστικά έγγραφα, σχέδια και επιστολές, μεταξύ άλλων του Αγίου Ιωάννη της Κρονστάνδης, του Μουράβιεφ, του Σεβαστιάνωφ και του Λεόντιεφ.</p>
+<p>Η έρευνα στο αρχείο γίνεται από το Βατοπαίδι και τους ερευνητές που αυτό προσκαλεί· ένα αποτέλεσμα είναι το Χρονικό του 2024. Ελεύθερη πρόσβαση δεν υπάρχει: σύμφωνα με τις διαθέσιμες πληροφορίες, ερευνητές από τη Ρωσία δεν γίνονται δεκτοί και η μονή δεν δημοσιεύει όρους πρόσβασης. Επικοινωνία: <span class="nowrap">info@vatopedi.gr</span>.</p>
+</div><aside class="src"><h4>Πηγές</h4><ol><li><a href="https://tass.ru/kultura/22927907">TASS (ρωσ.)</a></li></ol></aside>
+</div></section>
+
+<section class="band ch" id="el-6"><div class="wrap"><div>
+<div class="num">Ενότητα 6</div>
+<h2>Φωτογραφίες</h2>
+<h3>6α. Ιστορικές φωτογραφίες</h3>
+<div class="gal">
+<a href="https://commons.wikimedia.org/wiki/Category:Skete_of_Saint_Andrew"><b>Wikimedia Commons</b><span>Κατηγορία «Skete of Saint Andrew»: καρτ-ποστάλ και φωτογραφίες αρχών 20ού αιώνα με ελεύθερες άδειες</span></a>
+<a href="https://commons.wikimedia.org/wiki/Category:Saint_Andrew_Mission_of_Athos_Monastery_in_Odessa"><b>Μετόχι Οδησσού</b><span>Wikimedia Commons</span></a>
+</div>
+<h3>6β. Σύγχρονες φωτογραφίες και βίντεο</h3>
+<div class="gal">
+<a href="http://www.pravoslavie.ru/109101.html"><b>Pravoslavie.ru</b><span>Φωτορεπορτάζ Β. Ορλόφ, 2017</span></a>
+<a href="https://pemptousia.com/photo/the-skete-of-saint-andrew-karyes-mount-athos/"><b>Πεμπτουσία</b><span>Φωτογραφίες της σκήτης</span></a>
+<a href="https://www.newliturgicalmovement.org/2025/10/pictures-from-mt-athos-part-4-skete-of.html"><b>New Liturgical Movement</b><span>Εσωτερικό του Κυριακού, 2025</span></a>
+</div>
+<div class="note">Οι εικόνες παρατίθενται ως σύνδεσμοι: η σελίδα δεν μπορεί να φορτώσει εξωτερικές εικόνες και οι σύγχρονες φωτογραφίες προστατεύονται από πνευματικά δικαιώματα.</div>
+</div><aside class="src"><h4>Για τις εικόνες</h4><p>Η εικονογράφηση της κεφαλίδας και τα μονογράμματα σχεδιάστηκαν για αυτόν τον ιστότοπο.</p></aside>
+</div></section>
+
+<section class="band ch" id="el-7"><div class="wrap"><div>
+<div class="num">Ενότητα 7</div>
+<h2>Κειμήλια, ο Απόστολος Ανδρέας και οι μονές του Αγίου Ανδρέα</h2>
+<h3>Ο Απόστολος Ανδρέας ο Πρωτόκλητος</h3>
+<p>Ο Ανδρέας, αδελφός του Αποστόλου Πέτρου και ψαράς από τη Βηθσαϊδά, ακολούθησε πρώτος τον Χριστό, γι' αυτό ονομάζεται Πρωτόκλητος. Κατά την παράδοση κήρυξε στον Εύξεινο Πόντο, στη Μικρά Ασία και στην Ελλάδα και μαρτύρησε σταυρωμένος στην Πάτρα. Η Εκκλησία της Κωνσταντινουπόλεως τον τιμά ως ιδρυτή της, ενώ το ρωσικό Χρονικό των Παλαιών Ετών διασώζει την παράδοση για το ταξίδι του στον Δνείπερο. Το 1964 η Ρώμη επέστρεψε την κάρα του στην Πάτρα. Η αφιέρωση της σκήτης στον Άγιο Ανδρέα ενώνει έτσι την Κωνσταντινούπολη, τον Άθω και τη Ρωσία.</p>
+<h3>Κειμήλια της σκήτης</h3>
+<p>Τμήμα της κάρας του Αποστόλου Ανδρέα σε λειψανοθήκη του Μοσχοβίτη τεχνίτη Ν. Προύντνικοφ, με λείψανα περίπου 70 αγίων· λείψανα των Οσίων Σεργίου του Ράντονεζ και Σεραφείμ του Σάρωφ· η εικόνα της Παναγίας «Ελεούσας» του 9ου–10ου αιώνα, που βρέθηκε εντοιχισμένη στην Κωνσταντινούπολη και ήρθε στη σκήτη το 1898· αντίγραφο της θαυματουργής εικόνας «Παραμυθία στις θλίψεις και τις λύπες» πάνω από την Ωραία Πύλη.</p>
+<h3>Συγγενείς μονές και ναοί</h3>
+<div class="gal">
+<a href="https://azbyka.ru/palomnik/%D0%A1%D0%BA%D0%B8%D1%82_%D0%B0%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D0%BB%D0%B0_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D1%8F_%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%B7%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_(%D0%90%D0%B3%D0%B0%D1%84%D0%BE%D0%BD%D0%BE%D0%B2_%D0%9B%D1%83%D0%B3)"><b>Σκήτη Αγίου Ανδρέα</b><span>Αγκάφονοφ Λουγκ, Λαύρα Αλεξάνδρου Νιέφσκι</span></a>
+<a href="https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C_(%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0)"><b>Μονή Αγίου Ανδρέα</b><span>Μόσχα</span></a>
+<a href="https://azbyka.ru/palomnik/Подворье_Андреевского_скита_(Стамбул)"><b>Μετόχι Κωνσταντινουπόλεως</b><span>Πρώην ναός Αγίου Ανδρέα στον Γαλατά</span></a>
+<a href="https://stokhch.github.io/st-andrew-ru/"><b>Μονές του Αγίου Ανδρέα στη Ρωσία</b><span>stokhch.github.io/st-andrew-ru</span></a>
+</div>
+</div><aside class="src"><h4>Πηγές</h4><ol><li><a href="https://www.allovergreece.com/el/mount-athos-sketes/skiti-agiou-andrea-serai-agion-oros">AllOverGreece</a></li><li><a href="https://orthochristian.com/109231.html">OrthoChristian</a></li></ol></aside>
+</div></section>
+
+<section class="band ch" id="el-8"><div class="wrap"><div>
+<div class="num">Ενότητα 8</div>
+<h2>Επικοινωνία</h2>
+<div class="contact">
+<div><b>Ιερά Σκήτη Αγίου Ανδρέου</b>630 86 Καρυές, Άγιον Όρος<br>Τηλ.: <span class="nowrap">+30 23770 23824</span><br>Φαξ: <span class="nowrap">+30 23770 23810</span><br>skiti-agiou-andrea.com</div>
+<div><b>Ι. Μ. Βατοπαιδίου</b>Email: info@vatopedi.gr<br><a href="https://hospitality.vatopedi.gr/">Φόρμα φιλοξενίας</a><br><a href="https://www.vatopedi.gr/en/epikinonia/">Επικοινωνία</a></div>
+<div><b>Γραφείο Προσκυνητών Αγίου Όρους</b>Ουρανούπολη: <span class="nowrap">+30 23770 71421</span><br>Θεσσαλονίκη: <span class="nowrap">+30 2310 833733</span></div>
+</div>
+<p class="note">Τα τηλέφωνα της σκήτης προέρχονται από τον κατάλογο AllOverGreece· ελέγξτε τα πριν από το ταξίδι.</p>
+</div><aside class="src"><h4>Πηγές</h4><ol><li><a href="https://www.allovergreece.com/el/mount-athos-sketes/skiti-agiou-andrea-serai-agion-oros">AllOverGreece</a></li></ol></aside>
+</div></section>
+</div>
+<div class="l en" lang="en">
+<nav class="toc" aria-label="Sections"><div class="scroll">
+<a href="#en-1">1. History</a><a href="#en-2">2. Abbots</a><a href="#en-3">3. Notable people</a><a href="#en-4">4. Life today</a><a href="#en-5">5. Archive</a><a href="#en-6">6. Photographs</a><a href="#en-7">7. Relics and houses</a><a href="#en-8">8. Contacts</a>
+</div></nav>
+
+<section class="band ch" id="en-1"><div class="wrap"><div>
+<div class="num">Section 1</div>
+<h2>History of the skete</h2>
+<ol class="timeline">
+<li><span class="y">1057</span><span>First mention of the Monastery of Xistrou (Xestos) on the site</span></li>
+<li><span class="y">1651</span><span>Patriarch Athanasius III Patelaros settles in the kellion of St Anthony the Great</span></li>
+<li><span class="y">1761</span><span>Patriarch Seraphim II builds the three-storey "Serai" with a church of St Andrew</span></li>
+<li><span class="y">1841</span><span>The monks Vissarion and Varsonofy buy the kellion from Vatopedi</span></li>
+<li><span class="y">1849</span><span>22 October: solemn opening of the skete</span></li>
+<li><span class="y">1900</span><span>Consecration of the cathedral of St Andrew</span></li>
+<li><span class="y">1913</span><span>Expulsion of the Name-worshippers from Athos</span></li>
+<li><span class="y">1926</span><span>The Athonite Charter becomes Greek law: all monks become Greek subjects</span></li>
+<li><span class="y">1958</span><span>Fire destroys the west wing and the library</span></li>
+<li><span class="y">1971–1975</span><span>Death of the last Russian monks; the skete stands empty</span></li>
+<li><span class="y">1992</span><span>A Greek brotherhood from Vatopedi settles in the skete</span></li>
+</ol>
+
+<h3>1a. Athos before the 19th century and the kellion of St Anthony</h3>
+<p>Athos, the eastern peninsula of Chalkidiki, was home to monks by the 9th century. In 963 St Athanasius the Athonite founded the Great Lavra, the first large coenobitic monastery, followed in the 10th and 11th centuries by Iviron, Vatopedi, Zografou, Hilandar and others, including a Russian house (Xylourgou, later St Panteleimon). After the fall of Constantinople in 1453 the Holy Mountain came under Ottoman rule but kept its self-government through the Protaton in Karyes and the patronage of Orthodox rulers, among them the tsars of Moscow.</p>
+<p>The site of the future skete, a few minutes' walk north of Karyes, was occupied by the Monastery of Xistrou (Xestos), first recorded in 1057. Greek sources say it declined in the 15th century after pirate raids. Later a kellion of St Anthony the Great stood here, belonging to the Protaton and, from 1661, to Vatopedi.</p>
+<p>The kellion is linked with two former Ecumenical Patriarchs (see section 2). Around 1651 Athanasius III Patelaros settled here. In 1761 (other sources say 1768) Patriarch Seraphim II replaced the old cell with a three-storey house, with a church of the Apostle Andrew and St Anthony on the ground floor and a church of the Protection of the Mother of God above. Locals called it the "Serai", the palace. After Seraphim left for Russia, the kellion returned to Vatopedi and fell into decay.</p>
+<div class="note"><b>Sources differ.</b> English Wikipedia credits Patriarch Athanasius II (mid-15th century) with the first house; Russian and Vatopedi sources name Athanasius III Patelaros (17th century). Seraphim II's building is dated 1761 by some sources and 1768 by others.</div>
+
+<h3>1b. The first years of the skete, 1839–1855 (after the Chronicle)</h3>
+<p>The founders, the schemamonks Vissarion (Tolmachev, b. 1808, a merchant from Tula) and Varsonofy (Vavilov, d. 1850), had lived on Athos since the late 1820s. According to the Chronicle they lived at Iviron, then in the Transfiguration and Holy Trinity kellia and at the Skete of the Prophet Elijah, looking for a place for a Russian community, and in the late 1830s they turned to the abandoned Serai.</p>
+<p>In 1841 they bought the Serai kellion from Vatopedi and gathered about twenty Russian monks. From 1842, with the support of Emperor Nicholas I, the buildings were enlarged. In 1845 Grand Duke Konstantin Nikolaevich visited Athos, after which negotiations began to raise the kellion to a skete. The chief advocate was the religious writer Andrei Nikolaevich Muravyov, who received the title of ktitor (founder-benefactor).</p>
+<p>In 1849 Vatopedi agreed, granting the skete the right to elect its own abbot and to have its own seal, and gave it a charter (homologia). Patriarch Anthimus IV issued a deed confirming the skete. On 22 October 1849 it was solemnly opened: Metropolitan Gregory of Adrianople, living in retirement at Vatopedi, raised Vissarion to the rank of abbot and handed the skete Patriarch Athanasius's cell icon "Consolation in Sorrows and Afflictions". Varsonofy died soon after, in 1850.</p>
+<p>The Chronicle describes these years in detail: building work, fund-raising in Russia, letters to and from patrons. Among the skete's correspondents were Muravyov, the archaeologist Pyotr Sevastyanov, the writer Konstantin Leontiev and, later, St John of Kronstadt. Its first part runs to 1863 and includes Abbot Vissarion's death in 1862.</p>
+<div class="note"><b>About the Chronicle.</b> The "Chronicle of the St Andrew Skete on Athos" appeared in 1911; the editors of the new edition name Hieroschemamonk Antony (Bulatovich) as its main author. A second, expanded edition, "Chronicle of the St Andrew Skete on Athos. Part One: 1841–1863", came out in 2024 (Holy Mountain: Vatopedi; Moscow: Staraya Basmannaya; scholarly editor M. G. Talalay; 308 pp. + XXIV pp. of plates). The text was checked and annotated against the "Russian Archive of the St Andrew Skete" kept at Vatopedi.</div>
+
+<h3>1c. Growth until 1917 and the metochia</h3>
+<p>After Vissarion, Archimandrite Feodorit led the skete for 25 years. Under him the cathedral was founded in 1867 in the presence of Grand Duke Alexei Alexandrovich, residential wings were built and metochia opened. Abbot Iosif (Belyaev) completed the work: on 16 July 1900 the cathedral of the Apostle Andrew was consecrated by Patriarch Joachim III and Bishop Arseny (Stadnitsky) of Volokolamsk, with the Russian naval minister A. A. Birilyov and ambassador I. A. Zinoviev present.</p>
+<p>The cathedral, designed by the St Petersburg architect M. A. Shchurupov, is considered the largest church on Athos and one of the largest in the Balkans: about 60 m long, about 30 m wide and 29 m high, built of granite with 150 windows. The 37 m bell tower held 25 bells, the largest weighing about 5 tonnes. The gilded carved iconostasis was made in Odessa. The skete had 14 to 18 churches and chapels, a hospital, icon-painting and photographic workshops, a printing press, a pharmacy and a smithy.</p>
+<p>The brotherhood grew fast: about 500 people (including the metochia) in 1906 and about 700 by 1914. The skete published a monthly journal, "Instructions and Consolations of the Holy Christian Faith", printed in Odessa.</p>
+<p><b>Metochia.</b> The skete had houses in Constantinople (with a church of St Andrew), Thessaloniki, Odessa (with a church of St Sergius of Radonezh), Rostov-on-Don, Taganrog and St Petersburg, and an estate at Kavala. The St Petersburg house, with the church of the Annunciation at the corner of 5th Rozhdestvenskaya and Degtyarnaya streets, was built in 1889–1892 to designs by N. N. Nikonov on land given by A. U. Dzhamusova. The five-domed, two-storey church held about 1,500 people; its main altar was consecrated on 22 October 1892. Innokenty Sibiryakov was a parishioner there (section 3a).</p>
+<p>In 1912–1913 the skete was at the centre of the Name-worshipping (imiaslavie) controversy (section 3b). In January 1913 supporters of the teaching elected the monk David abbot in place of Abbot Ieronim; in summer 1913, after Russian warships arrived, more than 600 Name-worshippers were shipped from Athos to Odessa, about 185 of them from St Andrew's.</p>
+
+<h3>1d. Decline, the "hellenization" of Athos and abandonment (1917–1992)</h3>
+<p>The 1917 Revolution cut off pilgrims, donations and novices from Russia. The metochia in Constantinople, Odessa, St Petersburg, Rostov and Taganrog were lost or closed in the early 1920s, and the Kavala estate was taken in 1923–1924. The St Petersburg house was closed in 1933, its monks arrested and exiled, and the building handed to an archive, which still occupies it.</p>
+<p>Athos became part of Greece after 1912. The Charter of the Holy Mountain of 1924, confirmed by Greek law on 10 September 1926, declared all Athonite monks Greek subjects; non-Greeks could gain citizenship only after ten years on the Mountain, and older charters and privileges of the Slavic houses were cancelled. From the mid-1920s the Greek authorities in practice stopped admitting Russians who wished to become monks on Athos. The historian M. V. Shkarovsky describes this as a deliberate reduction of non-Greek, above all Russian, monasticism. By his figures, Russian monks on Athos fell from about 5,000 in 1912 to 2,110 in 1920 and about 700 in 1938. St Andrew's had about 150 monks in 1920, about 100 in 1929 and 85 in 1938.</p>
+<p>After the Second World War entry from the USSR was all but closed. In 1958 a fire destroyed the west wing and the library with its Greek and Slavonic manuscripts. In 1962 six monks remained. The last abbot, Schema-archimandrite Mikhail, died in 1965 and no successor was elected. Greek sources give 1971 as the death of the last Russian monk, Sampson; the Russian "Monakhologies" say he moved to St Panteleimon in 1969 and that the last resident was Hierodeacon Simeon (d. 1975). The skete passed under Vatopedi's direct control and stood empty for about twenty years. From 1953 one of its wings housed the Athonias Ecclesiastical Academy.</p>
+
+<h3>1e. The Greek brotherhood and revival (from 1992)</h3>
+<p>In 1990 Vatopedi returned to the coenobitic rule under Abbot Ephraim and Elder Joseph of Vatopedi. In 1992 a Greek brotherhood moved from Vatopedi into St Andrew's, and young monks joined it in 2001. About twenty monks live there today, including a few Russian speakers. The brotherhood looks after the icons and buildings, and a conservation workshop operates in the skete.</p>
+<p>Restoration of the vast complex is not finished. A 2017 report by Pravoslavie.ru found that most of the 18 early-20th-century churches had lost their furnishings, the pre-revolutionary bells had not been rehung, and only the old Greek kyriakon and the lower church of the Protection survived intact. The cathedral, with its Odessa iconostasis, is in use and receives pilgrims.</p>
+</div>
+<aside class="src"><h4>Sources</h4><ol>
+<li><a href="https://en.wikipedia.org/wiki/Skete_of_Saint_Andrew">Wikipedia: Skete of Saint Andrew</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BA%D0%B8%D1%82_(%D0%90%D1%84%D0%BE%D0%BD)">Russian Wikipedia</a></li>
+<li><a href="https://www.vatopedi.gr/en/agion-oros/i-skiti-tou-agiou-andreou-serai/">Vatopedi Monastery: The Skete of Saint Andrew</a></li>
+<li><a href="https://oldbasman.ru/magazin-2/product/letopis-svyato-andreevskogo-skita-na-afone-pervaya-chast-1841-1863">Chronicle, Part One (2024)</a></li>
+<li><a href="https://tass.ru/kultura/22927907">TASS on the Chronicle (2025)</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkie-obiteli-afona-i-elladskaja-tserkov-v-20-veke/1">M. V. Shkarovsky, Russian houses of Athos in the 20th century</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkij-afon-xix-xx-vekov-monahologii-obitelej-na-afone-tom-3/1">Russian Athos, Monakhologies, vol. 3</a></li>
+<li><a href="https://orthochristian.com/109231.html">OrthoChristian</a></li>
+<li><a href="http://www.pravoslavie.ru/109101.html">Pravoslavie.ru (2017)</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="en-2"><div class="wrap"><div>
+<div class="num">Section 2</div>
+<h2>Abbots and dikaioi</h2>
+<p>Until 1841 the kellion of St Anthony belonged to the Protaton and then to Vatopedi and was run by elders they appointed; apart from the two patriarchs their names have not survived in the sources available. From 1849 to 1965 the skete was led by abbots (in Greek, dikaioi) elected by the brotherhood; since 1992 it has been governed by Vatopedi.</p>
+<h3>Two Ecumenical Patriarchs in the kellion of St Anthony</h3>
+<div class="people">
+<div class="person"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#163a3f"/><circle cx="28" cy="28" r="23" fill="none" stroke="#d9a845"/><text x="28" y="35" text-anchor="middle" font-family="Alegreya" font-size="20" fill="#f1efe6">AP</text></svg><div><b>Athanasius III Patelaros</b><span class="y">c. 1597 – 1654</span><br>A Cretan who twice briefly held the throne of Constantinople (1634 and 1652). Around 1651 he chose the kellion of St Anthony as his home. He later went to Moldavia and Moscow and died in 1654 at the Mgar Transfiguration Monastery near Lubny. He is venerated as St Athanasius the Seated, wonderworker of Lubny. His cell icon "Consolation in Sorrows and Afflictions" became the skete's chief icon.</div></div>
+<div class="person"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#163a3f"/><circle cx="28" cy="28" r="23" fill="none" stroke="#d9a845"/><text x="28" y="35" text-anchor="middle" font-family="Alegreya" font-size="20" fill="#f1efe6">SII</text></svg><div><b>Seraphim II (Anina)</b><span class="y">patriarch 1757–1761, d. 1779</span><br>A native of Epirus. After his deposition he retired to Athos, acquired the kellion and in 1761 (or 1768) built the Serai with its church of St Andrew. During the Russo-Turkish war of 1768–1774 he backed the anti-Ottoman movement, left for Russia and died at the same Mgar monastery at Lubny where Athanasius lay.</div></div>
+</div>
+<h3>Abbots of the Russian skete</h3>
+<table class="stack"><thead><tr><th>Abbot</th><th>Years</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Hieroschemamonk Vissarion (Tolmachev)</td><td class="y">1849–1862</td><td>Born 1808, a Tula merchant, on Athos from 1829, founder of the skete. Died 26 April 1862.</td></tr>
+<tr><td>Archimandrite Feodorit (Krestovnikov)</td><td class="y">1862–1887</td><td>Born 1822 in Simbirsk province, on Athos from 1843. Founded the cathedral, built the wings, opened the metochia.</td></tr>
+<tr><td>Hieroschemamonk Feoklit (Pozdneev)</td><td class="y">1887–1891</td><td>Born 1833 in Tula province, on Athos from 1868.</td></tr>
+<tr><td>Archimandrite Iosif (Belyaev)</td><td class="y">1891/92–1908</td><td>Born 1846 in Yaroslavl province. Completed and consecrated the cathedral. Died 7 June 1908.</td></tr>
+<tr><td>Archimandrite Ieronim (Silin)</td><td class="y">1908–1920</td><td>Born 1866 in Vladimir province, an opponent of Name-worshipping; briefly displaced in 1913 by the election of the monk David, then restored. Died 10 January 1920.</td></tr>
+<tr><td>Schema-archimandrite Mitrofan (Shcherbakov)</td><td class="y">1920–1949</td><td>Born 1874, in the skete from 1897, head of the St Petersburg house 1911–1915. Led the skete through its decline.</td></tr>
+<tr><td>Schema-archimandrite Mikhail (Dmitriev)</td><td class="y">1949–1965</td><td>Born 1887 in Pskov province, in the skete from 1911. The last abbot of the Russian skete.</td></tr>
+<tr><td>Vatopedi administration</td><td class="y">1965/1971–1992</td><td>No abbot elected; the skete was empty.</td></tr>
+<tr><td>Archimandrite Ephraim (Koutsou), abbot of Vatopedi</td><td class="y">from 1992</td><td>Under him a Greek brotherhood moved into the skete. Russian sources call him abbot of the skete.</td></tr>
+</tbody></table>
+<div class="note">Abbot Iosif's dates differ: the Monakhologies give 1892–1908, Russian Wikipedia has him in office until 1913. No freely licensed portraits of the abbots could be found, so monograms stand in their place.</div>
+</div>
+<aside class="src"><h4>Sources</h4><ol>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkij-afon-xix-xx-vekov-monahologii-obitelej-na-afone-tom-3/1">Russian Athos, Monakhologies, vol. 3</a></li>
+<li><a href="https://www.pravenc.ru/text/158790.html">Orthodox Encyclopedia: Vissarion</a></li>
+<li><a href="https://www.vatopedi.gr/en/agion-oros/i-skiti-tou-agiou-andreou-serai/">Vatopedi Monastery</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="en-3"><div class="wrap"><div>
+<div class="num">Section 3</div>
+<h2>Notable people of the skete</h2>
+<h3>3a. Schemamonk Innokenty (Sibiryakov), ktitor of the skete</h3>
+<p>Innokenty Mikhailovich Sibiryakov was born on 30 October 1860 in Irkutsk into a merchant family. His father, the first gold-miner of the family, struck gold in the Bodaibo basin. Orphaned early, Innokenty inherited a vast fortune at fourteen. He studied in St Petersburg and spent his money on learning: the Higher Women's (Bestuzhev) Courses and the Women's Medical Institute, libraries and museums in Siberia (Minusinsk, Tomsk, Barnaul), scholarly publishing, students and mine workers; he gave P. F. Lesgaft a building for his laboratory. Relatives tried to have him declared insane for giving his fortune away.</p>
+<p>Sibiryakov was a parishioner of the skete's St Petersburg house. On 1 October 1896 he was tonsured a rassophore there and left for Athos; in 1899 he took the great schema as Innokenty. According to M. V. Shkarovsky he gave about 2.4 million roubles to complete the St Petersburg house and the cathedral of St Andrew on Athos, as well as a hospital wing. The skete regards him as its ktitor. He died on 6 November 1901 and was buried in the skete; his skull is kept in the ossuary.</p>
+<h3>3b. Hieroschemamonk Antony (Bulatovich), author of the Chronicle</h3>
+<p>Alexander Ksaverievich Bulatovich was born on 26 September 1870 in Oryol. He graduated from the Alexander Lyceum (1891) and served in the Life Guard Hussars. In 1896–1899 he was in Ethiopia with a Red Cross mission, became a confidant of Emperor Menelik II, was the first European to cross Kaffa and describe it, and won the silver medal of the Russian Geographical Society. In 1900 he fought in China. In 1903, on the advice of St John of Kronstadt, he left the army and became a monk on Athos as Antony; he later became a hieroschemamonk and lived at St Andrew's.</p>
+<p><b>The Chronicle.</b> According to the editors of the 2024 edition, Bulatovich was the main author of the "Chronicle of the St Andrew Skete" published in 1911. He worked from the skete archive, and his text is why the founding years of 1841–1863 are known in such detail.</p>
+<p><b>Name-worshipping.</b> In 1912, at Abbot Ieronim's request, Bulatovich reviewed the schemamonk Ilarion's book "On the Mountains of the Caucasus". He first judged its teaching on the divinity of the Name of God mistaken, then changed his mind and became a leader of the movement, publishing "An Apology of Faith in the Name of God and the Name of Jesus" (1913). The Russian Synod and the Patriarchate of Constantinople condemned the teaching, and in summer 1913 the Name-worshippers were removed from Athos by force. Bulatovich had left in February 1913 and never returned. In the First World War he served as a regimental priest and received a pectoral cross on the St George ribbon. He was killed by robbers on 5–6 December 1919 at Lutsikovka in Kharkov province while defending a woman.</p>
+</div>
+<aside class="src"><h4>Sources</h4><ol>
+<li><a href="https://azbyka.ru/fiction/blagotvoritel-innokentij-sibiryakov-tatyana-shoroxova/">T. Shorokhova, The benefactor Innokenty Sibiryakov</a></li>
+<li><a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkie-obiteli-afona-i-elladskaja-tserkov-v-20-veke/3">Shkarovsky: the St Petersburg house</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Alexander_Bulatovich">Wikipedia: Alexander Bulatovich</a></li>
+<li><a href="https://oldbasman.ru/magazin-2/product/letopis-svyato-andreevskogo-skita-na-afone-pervaya-chast-1841-1863">Chronicle (2024)</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="en-4"><div class="wrap"><div>
+<div class="num">Section 4</div>
+<h2>Life of the skete today</h2>
+<h3>4a. The skete as a dependency of Vatopedi</h3>
+<p>Athos has 20 ruling monasteries; only they own land and sit in the Holy Community. Sketes and kellia belong to one of them and answer to it. St Andrew's stands on Vatopedi land, and the monastery appoints its leadership and decides on property, repairs and admissions. The skete is coenobitic and keeps its feast on 13 December (30 November Old Style), the day of the Apostle Andrew. One of its wings houses the Athonias Ecclesiastical Academy.</p>
+<h3>4b. Vatopedi Monastery</h3>
+<p>Vatopedi was founded in the second half of the 10th century by three disciples of St Athanasius the Athonite from Adrianople and ranks second among the Athonite monasteries after the Great Lavra. It keeps the Holy Belt of the Mother of God, the skull of St John Chrysostom and seven wonderworking icons; its library holds about 2,000 manuscripts and 35,000 printed books. In 1990 it adopted the coenobitic rule; it now has more than 120 monks under Archimandrite Ephraim. Vatopedi owns the sketes of St Andrew and St Demetrius and several kellia.</p>
+<h3>4c. Visiting as a pilgrim</h3>
+<p>Only men may visit Athos. Entry requires a diamonitirion from the Pilgrims' Bureau (Ouranoupoli <span class="nowrap">+30 23770 71421</span>, Thessaloniki <span class="nowrap">+30 2310 833733</span>); daily permits are limited and booked ahead. A ferry runs from Ouranoupoli to the port of Dafni, then a bus to Karyes. The skete is about 500 m from Karyes. Overnight stays are arranged in advance through Vatopedi (the hospitality form on its website) or by telephone with the skete. Pilgrims are shown the cathedral, the relic of the head of St Andrew and the Eleousa icon.</p>
+<h3>4d. Constantinople and the Russian Church since the 2010s</h3>
+<p>Relations between Moscow and Constantinople worsened in the 2010s over questions of primacy, the 2016 Holy and Great Council in Crete (which the Russian Church did not attend) and above all Ukraine. On 11 October 2018 the Synod of the Ecumenical Patriarchate lifted the anathemas on the heads of two unrecognised Ukrainian churches and moved to grant autocephaly; in January 2019 Patriarch Bartholomew signed the tomos of the Orthodox Church of Ukraine.</p>
+<p>On 15 October 2018 the Russian Synod, meeting in Minsk, declared continued eucharistic communion with Constantinople impossible. Its faithful may not receive communion or take part in sacraments in churches of the Ecumenical Patriarchate, Athos included, though they are not forbidden to visit as pilgrims. The Russian Church regards Patriarch Bartholomew's actions as an intrusion on its canonical territory and as hostile; the Phanar regards them as the exercise of the rights of the Mother Church. Since 2022 the rift has deepened, with Patriarch Bartholomew condemning Russia's war against Ukraine and the stance of the Russian Church's leadership. For Russian-speaking pilgrims to St Andrew's this means communion remains broken.</p>
+</div>
+<aside class="src"><h4>Sources</h4><ol>
+<li><a href="https://en.wikipedia.org/wiki/Vatopedi">Wikipedia: Vatopedi</a></li>
+<li><a href="https://athos.guide/en/pilgrims/info-for-pilgrims">Athos.guide: information for pilgrims</a></li>
+<li><a href="https://lenta.ru/news/2018/10/15/no_pray/">Lenta.ru, 15 Oct 2018</a></li>
+<li><a href="https://carnegieendowment.org/ru/europe/posts/2018/10/the-church-strikes-back-moscow-breaks-with-constantinople">Carnegie Endowment, 2018</a></li>
+</ol></aside>
+</div></section>
+
+<section class="band ch" id="en-5"><div class="wrap"><div>
+<div class="num">Section 5</div>
+<h2>The skete archive</h2>
+<p>The skete kept up a wide correspondence with hierarchs, monks, members of the imperial family and ordinary donors across the Russian Empire. The archive survived the 1958 fire that destroyed the library. When the skete emptied, the papers stayed with Vatopedi; the "Russian Archive of the St Andrew Skete" is now kept at Vatopedi and has been catalogued by its brotherhood. It holds manuscripts, business records, drawings and letters, including letters from St John of Kronstadt, St Isaiah (Gomolko), Svyatogorets (Veshnin), A. N. Muravyov, P. I. Sevastyanov and K. N. Leontiev.</p>
+<p>Work on the archive is carried out by Vatopedi and the scholars it invites; the 2024 Chronicle is one result. There is no open access: researchers from Russia are reported not to be admitted, and the monastery publishes no access rules. Vatopedi can be contacted at <span class="nowrap">info@vatopedi.gr</span>.</p>
+</div>
+<aside class="src"><h4>Sources</h4><ol><li><a href="https://tass.ru/kultura/22927907">TASS</a></li><li><a href="https://oldbasman.ru/magazin-2/product/letopis-svyato-andreevskogo-skita-na-afone-pervaya-chast-1841-1863">Chronicle (2024)</a></li></ol></aside>
+</div></section>
+
+<section class="band ch" id="en-6"><div class="wrap"><div>
+<div class="num">Section 6</div>
+<h2>Photographs</h2>
+<h3>6a. Historical photographs</h3>
+<div class="gal">
+<a href="https://commons.wikimedia.org/wiki/Category:Skete_of_Saint_Andrew"><b>Wikimedia Commons</b><span>Category "Skete of Saint Andrew": early 20th-century postcards and photographs under free licences</span></a>
+<a href="https://commons.wikimedia.org/wiki/Category:Saint_Andrew_Mission_of_Athos_Monastery_in_Odessa"><b>The Odessa house</b><span>Wikimedia Commons: the skete's building in Odessa</span></a>
+</div>
+<h3>6b. Recent photographs and video</h3>
+<div class="gal">
+<a href="http://www.pravoslavie.ru/109101.html"><b>"This is paradise"</b><span>Photo report by V. Orlov, Pravoslavie.ru, 2017</span></a>
+<a href="https://pemptousia.com/photo/the-skete-of-saint-andrew-karyes-mount-athos/"><b>Pemptousia</b><span>Photo gallery of the skete</span></a>
+<a href="https://www.newliturgicalmovement.org/2025/10/pictures-from-mt-athos-part-4-skete-of.html"><b>New Liturgical Movement</b><span>Cathedral interior and frescoes, 2025</span></a>
+</div>
+<div class="note">Images are linked rather than embedded: this page cannot load outside images, and the recent photographs are under copyright. The links lead to the originals with their authors and licences.</div>
+</div><aside class="src"><h4>About the images</h4><p>The header illustration and monograms were drawn for this site.</p></aside>
+</div></section>
+
+<section class="band ch" id="en-7"><div class="wrap"><div>
+<div class="num">Section 7</div>
+<h2>Relics, the Apostle Andrew and houses of St Andrew</h2>
+<h3>The Apostle Andrew the First-Called</h3>
+<p>Andrew, brother of the Apostle Peter and a fisherman of Bethsaida, was the first apostle to follow Christ, hence "First-Called". Tradition says he preached around the Black Sea, in Asia Minor and Greece and was crucified at Patras. The Church of Constantinople honours him as its founder, and the Russian Primary Chronicle records his journey up the Dnieper and blessing of the hills of Kyiv. In 1964 Rome returned the apostle's head to Patras. The skete's dedication to St Andrew thus joins Constantinople, Athos and Rus'.</p>
+<h3>Relics of the skete</h3>
+<p>A portion of the head of St Andrew in a reliquary by the Moscow craftsman N. Prudnikov, which also holds relics of about 70 saints; relics of St Sergius of Radonezh and St Seraphim of Sarov; the Eleousa icon of the 9th–10th century, found walled up in Constantinople and brought to the skete in 1898; and a copy of the wonderworking icon "Consolation in Sorrows and Afflictions" above the royal doors of the cathedral.</p>
+<h3>Related houses and churches</h3>
+<div class="gal">
+<a href="https://azbyka.ru/palomnik/%D0%A1%D0%BA%D0%B8%D1%82_%D0%B0%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D0%BB%D0%B0_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D1%8F_%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%B7%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_(%D0%90%D0%B3%D0%B0%D1%84%D0%BE%D0%BD%D0%BE%D0%B2_%D0%9B%D1%83%D0%B3)"><b>Skete of St Andrew</b><span>Agafonov Lug, Alexander Nevsky Lavra</span></a>
+<a href="https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C_(%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0)"><b>St Andrew's Monastery</b><span>Moscow</span></a>
+<a href="https://azbyka.ru/otechnik/Istorija_Tserkvi/russkie-obiteli-afona-i-elladskaja-tserkov-v-20-veke/3"><b>Former St Petersburg house</b><span>Church of the Annunciation, 5th Sovetskaya St.</span></a>
+<a href="https://azbyka.ru/palomnik/Подворье_Андреевского_скита_(Стамбул)"><b>The Istanbul house</b><span>Former church of St Andrew in Galata</span></a>
+<a href="https://stokhch.github.io/st-andrew-ru/"><b>Houses of St Andrew in Russia</b><span>stokhch.github.io/st-andrew-ru</span></a>
+</div>
+</div><aside class="src"><h4>Sources</h4><ol><li><a href="https://orthochristian.com/109231.html">OrthoChristian</a></li><li><a href="http://www.pravoslavie.ru/109101.html">Pravoslavie.ru</a></li></ol></aside>
+</div></section>
+
+<section class="band ch" id="en-8"><div class="wrap"><div>
+<div class="num">Section 8</div>
+<h2>Contacts</h2>
+<div class="contact">
+<div><b>Skete of St Andrew</b>63086 Karyes, Mount Athos, Greece<br>Tel.: <span class="nowrap">+30 23770 23824</span><br>Fax: <span class="nowrap">+30 23770 23810</span><br>Web: skiti-agiou-andrea.com</div>
+<div><b>Vatopedi Monastery</b>Email: info@vatopedi.gr<br><a href="https://hospitality.vatopedi.gr/">Hospitality request form</a><br><a href="https://www.vatopedi.gr/en/epikinonia/">Contact page</a></div>
+<div><b>Mount Athos Pilgrims' Bureau</b>Ouranoupoli: <span class="nowrap">+30 23770 71421</span><br>Thessaloniki: <span class="nowrap">+30 2310 833733</span></div>
+</div>
+<p class="note">The skete's numbers come from the AllOverGreece directory; please check them before travelling.</p>
+</div><aside class="src"><h4>Sources</h4><ol><li><a href="https://www.allovergreece.com/el/mount-athos-sketes/skiti-agiou-andrea-serai-agion-oros">AllOverGreece</a></li><li><a href="https://www.vatopedi.gr/en/epikinonia/">vatopedi.gr</a></li></ol></aside>
+</div></section>
+</div>
+<footer class="band"><div class="wrap">
+<p><span class="l ru">Сайт подготовлен по открытым источникам, указанным в каждом разделе. Это не официальный сайт скита или монастыря Ватопед. Иллюстрации нарисованы для сайта; внешние фотографии даны ссылками на оригиналы.</span><span class="l el">Ο ιστότοπος βασίζεται στις ανοικτές πηγές που αναφέρονται σε κάθε ενότητα. Δεν είναι ο επίσημος ιστότοπος της σκήτης ή της Μονής Βατοπαιδίου.</span><span class="l en">This site draws on the open sources cited in each section. It is not the official website of the skete or of Vatopedi Monastery. The illustrations were drawn for this site; outside photographs are linked to their originals.</span></p>
+</div></footer>
+<script>
+{
+const root=document.documentElement;
+const btns=[...document.querySelectorAll('.langs button')];
+const titles={ru:'Свято-Андреевский скит на Афоне',el:'Σκήτη Αγίου Ανδρέα, Άγιον Όρος',en:'Skete of St Andrew, Mount Athos'};
+function setLang(l,keep){
+  if(!titles[l])l='ru';
+  root.dataset.lang=l;root.lang=l;document.title=titles[l];
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));
+  try{localStorage.setItem('skete-lang',l)}catch(e){}
+}
+function fromHash(){
+  const h=location.hash.slice(1);const m=h.match(/^(ru|el|en)(-|$)/);
+  if(m){setLang(m[1]);const t=document.getElementById(h);if(t)requestAnimationFrame(()=>t.scrollIntoView());return true}
+  return false;
+}
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const cur=root.dataset.lang;const h=location.hash.slice(1);
+  setLang(b.dataset.set);
+  const sec=h.replace(/^(ru|el|en)/,b.dataset.set);
+  if(h&&document.getElementById(sec)){location.hash=sec}
+}));
+window.addEventListener('hashchange',fromHash);
+if(!fromHash()){let l='ru';try{l=localStorage.getItem('skete-lang')||'ru'}catch(e){}setLang(l)}
+}
+</script>
+</body>
+</html>
