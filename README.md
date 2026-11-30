@@ -4,6 +4,6 @@
 
 Skete of St Andrew (Serai), Mount Athos · Σκήτη Αγίου Ανδρέα (Σεράι), Άγιον Όρος
 
-Сайт: https://stokhch.github.io/st-andrew-athos/
+Сайт: https://orthodoksias.github.io/st-andrew-athos/
 
-См. также: [Андреевские обители России](https://stokhch.github.io/st-andrew-ru/)
+См. также: [Андреевские обители России](https://orthodoksias.github.io/st-andrew-ru/)
