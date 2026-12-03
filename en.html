@@ -106,6 +106,15 @@ figure.ph{margin:14px 0}figure.ph img{width:100%;height:auto;border-radius:6px;d
 figure.ph figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .ph-empty{border:1px dashed var(--line);border-radius:8px;padding:28px;text-align:center;color:var(--mute);font-style:italic;margin:12px 0}
 .nowrap{white-space:nowrap}
+/* map */
+.map{height:clamp(320px,55vh,520px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);margin:16px 0 10px;position:relative;z-index:0}
+.map-load{padding:20px;color:var(--mute);font-style:italic}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;margin:0 0 6px;list-style:none;font-size:14px;counter-reset:m}
+.map-legend li{counter-increment:m}.map-legend li::before{content:counter(m);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--deep);color:#fff;font-size:12px;margin-right:6px}
+.map-legend li.main::before{background:#d9a845;color:#14201f}
+.map-link{font-size:14px}
+.mk{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#163a3f;color:#fff;font:600 13px "Noto Serif",serif;border:2px solid #fff;box-shadow:0 1px 4px #0006}
+.mk.main{width:34px;height:34px;background:#d9a845;color:#14201f;font-size:17px}
 /* form */
 form.fb{display:grid;gap:12px;max-width:620px;margin-top:10px}
 form.fb label{display:grid;gap:4px;font-size:14.5px;color:var(--mute)}
@@ -139,7 +148,7 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
 <div class="cap"><h1>Unofficial historical and information website of St Andrew’s Skete</h1><p class="sub">The Serai: kellion of patriarchs, Russian skete of the Apostle Andrew the First-Called (1849), today a skete of Vatopedi Monastery</p><p class="loc">Karyes, Mount Athos</p></div>
 </header>
 <div class="layout">
-<nav class="side" aria-label="Sections"><details><summary>Contents</summary><ol><li><a href="#s1">1. History of the Skete</a><ol><li><a href="#s1-1">1.1. The site before the founding of the skete</a></li><li><a href="#s1-2">1.2. The Chronicle of St Andrew’s Skete, 1841–1864</a></li><li><a href="#s1-3">1.3. 1864–1970</a></li><li><a href="#s1-4">1.4. The Imperial Family and the skete</a></li><li><a href="#s1-5">1.5. The restoration of the skete</a></li></ol></li><li><a href="#s2">2. Superiors and dikaioi</a><ol><li><a href="#s2-0">2.1. Patriarchs Athanasios III and Seraphim II</a></li><li><a href="#s2-1">2.2. Abbot Vissarion (Tolmachev), 1849–1862</a></li><li><a href="#s2-2">2.3. Archimandrite Feodorit (Krestovnikov), 1862–1887</a></li><li><a href="#s2-3">2.4. Hieroschemamonk Feoklit (Pozdeev), 1887–1891</a></li><li><a href="#s2-4">2.5. Archimandrite Joseph (Belyaev), 1892–1908</a></li><li><a href="#s2-5">2.6. Archimandrite Ieronim (Silin), 1908–1920</a></li><li><a href="#s2-6">2.7. Archimandrite David (Mukhranov), 1913</a></li><li><a href="#s2-7">2.8. Schema-archimandrite Mitrofan (Shcherbakov), 1920–1949</a></li><li><a href="#s2-8">2.9. Schema-archimandrite Mikhail (Dmitriev), 1949–1965</a></li><li><a href="#s2-9">2.10. Hierodeacon Pavlos, 1992–2001</a></li><li><a href="#s2-10">2.11. Elder Ephraim, dikaios, 2001–2023</a></li><li><a href="#s2-11">2.12. Elder Nektarios, dikaios since 2023</a></li></ol></li><li><a href="#s3">3. Notable people</a><ol><li><a href="#s3-1">3.1. The founders: Vissarion and Varsonofy</a></li><li><a href="#s3-2">3.2. Andrei Nikolaevich Muravyov (1806–1874)</a></li><li><a href="#s3-3">3.3. Schemamonk Innokenty (Sibiryakov, 1860–1901), ktetor</a></li><li><a href="#s3-4">3.4. The architect Mikhail Arefyevich Shchurupov (1815–1901)</a></li><li><a href="#s3-5">3.5. Hieroschemamonk Antony (Bulatovich, 1870–1919)</a></li><li><a href="#s3-6">3.6. Pyotr Ivanovich Sevastyanov (1811–1867), archaeologist and ktitor</a></li></ol></li><li><a href="#s4">4. The skete today</a><ol><li><a href="#s4-1">4.1. The skete’s subordination: Vatopedi, the Protaton and the Holy Community</a></li><li><a href="#s4-2">4.2. Vatopedi Monastery</a></li><li><a href="#s4-3">4.3. Russia and Athos: past and present</a></li><li><a href="#s4-4">4.4. Relations between the Patriarchate of Constantinople and the Russian Orthodox Church</a></li><li><a href="#s4-5">4.5. The skete today and Dikaios Nektarios</a></li><li><a href="#s4-6">4.6. For pilgrims</a></li></ol></li><li><a href="#s5">5. The Archive of St Andrew’s Skete</a><ol><li><a href="#s5-1">5.1. The Russian Archive on VKontakte</a></li></ol></li><li><a href="#s6">6. Photographs</a><ol><li><a href="#s6-1">6.1. Historical photographs of the skete before 1970</a></li><li><a href="#s6-2">6.2. Photographs of the present day</a></li></ol></li><li><a href="#s7">7. Holy relics, the Apostle Andrew and St Andrew’s communities</a><ol><li><a href="#s7-1">7.1. The Apostle Andrew the First-Called and the skete</a></li><li><a href="#s7-2">7.2. The holy relics of the skete</a></li><li><a href="#s7-3">7.3. Why the Orthodox venerate holy relics</a></li><li><a href="#s7-4">7.4. Related communities and churches</a></li></ol></li><li><a href="#s8">8. Contacts</a><ol><li><a href="#s8-1">8.1. Feedback</a></li></ol></li></ol></details></nav>
+<nav class="side" aria-label="Sections"><details><summary>Contents</summary><ol><li><a href="#s1">1. History of the Skete</a><ol><li><a href="#s1-1">1.1. The site before the founding of the skete</a></li><li><a href="#s1-2">1.2. The Chronicle of St Andrew’s Skete, 1841–1864</a></li><li><a href="#s1-3">1.3. 1864–1970</a></li><li><a href="#s1-4">1.4. The Imperial Family and the skete</a></li><li><a href="#s1-5">1.5. The restoration of the skete</a></li></ol></li><li><a href="#s2">2. Superiors and dikaioi</a><ol><li><a href="#s2-0">2.1. Patriarchs Athanasios III and Seraphim II</a></li><li><a href="#s2-1">2.2. Abbot Vissarion (Tolmachev), 1849–1862</a></li><li><a href="#s2-2">2.3. Archimandrite Feodorit (Krestovnikov), 1862–1887</a></li><li><a href="#s2-3">2.4. Hieroschemamonk Feoklit (Pozdeev), 1887–1891</a></li><li><a href="#s2-4">2.5. Archimandrite Joseph (Belyaev), 1892–1908</a></li><li><a href="#s2-5">2.6. Archimandrite Ieronim (Silin), 1908–1920</a></li><li><a href="#s2-6">2.7. Archimandrite David (Mukhranov), 1913</a></li><li><a href="#s2-7">2.8. Schema-archimandrite Mitrofan (Shcherbakov), 1920–1949</a></li><li><a href="#s2-8">2.9. Schema-archimandrite Mikhail (Dmitriev), 1949–1965</a></li><li><a href="#s2-9">2.10. Hierodeacon Pavlos, 1992–2001</a></li><li><a href="#s2-10">2.11. Elder Ephraim, dikaios, 2001–2023</a></li><li><a href="#s2-11">2.12. Elder Nektarios, dikaios since 2023</a></li></ol></li><li><a href="#s3">3. Notable people</a><ol><li><a href="#s3-1">3.1. The founders: Vissarion and Varsonofy</a></li><li><a href="#s3-2">3.2. Andrei Nikolaevich Muravyov (1806–1874)</a></li><li><a href="#s3-3">3.3. Schemamonk Innokenty (Sibiryakov, 1860–1901), ktetor</a></li><li><a href="#s3-4">3.4. The architect Mikhail Arefyevich Shchurupov (1815–1901)</a></li><li><a href="#s3-5">3.5. Hieroschemamonk Antony (Bulatovich, 1870–1919)</a></li><li><a href="#s3-6">3.6. Pyotr Ivanovich Sevastyanov (1811–1867), archaeologist and ktitor</a></li></ol></li><li><a href="#s4">4. The skete today</a><ol><li><a href="#s4-1">4.1. The skete’s subordination: Vatopedi, the Protaton and the Holy Community</a></li><li><a href="#s4-2">4.2. Vatopedi Monastery</a></li><li><a href="#s4-3">4.3. Russia and Athos: past and present</a></li><li><a href="#s4-4">4.4. Relations between the Patriarchate of Constantinople and the Russian Orthodox Church</a></li><li><a href="#s4-5">4.5. The skete today and Dikaios Nektarios</a></li><li><a href="#s4-6">4.6. For pilgrims</a></li></ol></li><li><a href="#s5">5. The Archive of St Andrew’s Skete</a><ol><li><a href="#s5-1">5.1. The Russian Archive on VKontakte</a></li></ol></li><li><a href="#s6">6. Photographs</a><ol><li><a href="#s6-1">6.1. Historical photographs of the skete before 1970</a></li><li><a href="#s6-2">6.2. Photographs of the present day</a></li></ol></li><li><a href="#s7">7. Holy relics, the Apostle Andrew and St Andrew’s communities</a><ol><li><a href="#s7-1">7.1. The Apostle Andrew the First-Called and the skete</a></li><li><a href="#s7-2">7.2. The holy relics of the skete</a></li><li><a href="#s7-3">7.3. Why the Orthodox venerate holy relics</a></li><li><a href="#s7-4">7.4. Related communities and churches</a></li></ol></li><li><a href="#s8">8. Contacts</a><ol><li><a href="#s8-map">8.1. Getting there: map</a></li><li><a href="#s8-1">8.2. Feedback</a></li></ol></li></ol></details></nav>
 <main data-prev="Previous" data-next="Next">
 <section id="s1"><div class="pg-intro" data-pg="s1">
 <h2>1. History of the Skete</h2>
@@ -470,9 +479,15 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
 <div><b>Mount Athos Pilgrims’ Bureau</b>Ouranoupoli: <span class="nowrap">+30 23770 71421</span><br>Thessaloniki: <span class="nowrap">+30 2310 833733</span></div>
 <div><b>Page of the Skete of St Andrew on the Russian social network VKontakte</b><a href="https://vk.ru/r_a_a_s">vk.ru/r_a_a_s</a> (in Russian)</div>
 </div>
-<h3 id="s8-1">8.1. Feedback</h3>
+<h3 id="s8-map">8.1. Getting there: map</h3>
+<p>The skete stands on the northern edge of Karyes, the capital of the Holy Mountain, a few minutes’ walk from the Protaton. Pilgrims take the ferry from Ouranoupoli to the port of Dafni and the bus from there up to Karyes. The skete belongs to Vatopedi Monastery on the north-east coast.</p>
+<div class="map" data-map='[{"n": "St Andrew’s Skete (Serai)", "c": [40.2621, 24.2444], "main": true}, {"n": "Karyes and the Protaton", "c": [40.2572, 24.2458], "main": false}, {"n": "Vatopedi Monastery", "c": [40.3167, 24.2167], "main": false}, {"n": "Port of Dafni", "c": [40.2131, 24.223], "main": false}, {"n": "Ouranoupoli: ferry and Pilgrims’ Bureau", "c": [40.3266, 23.9824], "main": false}]'><p class="map-load">Loading map…</p></div>
+<ol class="map-legend"><li class="main">St Andrew’s Skete (Serai)</li><li>Karyes and the Protaton</li><li>Vatopedi Monastery</li><li>Port of Dafni</li><li>Ouranoupoli: ferry and Pilgrims’ Bureau</li></ol>
+<p class="map-link"><a href="https://www.openstreetmap.org/?mlat=40.2621&amp;mlon=24.2444#map=14/40.2621/24.2444">Open in OpenStreetMap ↗</a></p>
+<h3 id="s8-1">8.2. Feedback</h3>
 <p>Write to us with questions, corrections or additions to the material on this site.</p><form class="fb" data-off="The form is not connected yet: sending will work soon." data-ok="Thank you! Your message has been sent." data-err="The message could not be sent. Please try again later."><label>Name<input name="name" autocomplete="name" required></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label><label>Message<textarea name="message" required></textarea></label><label class="hp" aria-hidden="true">x<input name="botcheck" tabindex="-1" autocomplete="off"></label><button type="submit">Send</button><div class="fb-status" role="status"></div></form>
 </section>
+
 
 </main>
 </div>
@@ -507,6 +522,7 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
   const pid=pg.dataset.pg,sid=pid.split('-')[0];
   links.forEach(l=>{const h=l.getAttribute('href').slice(1);l.classList.toggle('on',h===pid||h===sid||(el&&h===el.id));l.parentElement.classList.toggle('open',h===sid)});
   document.title=document.title.split(' · ').pop();if(i>0)document.title=title(pg)+' · '+document.title;
+  window.__maps&&window.__maps();
   if(!jump)return;
   const head=!el||el===pg||el.matches('section')||el===pg.querySelector('h2,h3');
   if(head){if(jump==='nav'||scrollY>lay.offsetTop)window.scrollTo({top:lay.offsetTop,behavior:'instant'})}
@@ -515,6 +531,18 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
  show(location.hash.slice(1),location.hash?'nav':false);
  addEventListener('hashchange',()=>show(location.hash.slice(1),'nav'));
  document.querySelectorAll('a.totop').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo(0,0)}));
+ // maps (Leaflet, loaded only when a map page is opened)
+ const maps=[...document.querySelectorAll('.map[data-map]')];let LL;
+ function loadLeaflet(){if(LL)return LL;LL=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});return LL}
+ window.__maps=()=>maps.forEach(m=>{if(!m.offsetParent)return;if(m._lf){m._lf.invalidateSize();return}
+  loadLeaflet().then(()=>{if(m._lf)return;m.innerHTML='';const pts=JSON.parse(m.dataset.map);
+   const map=m._lf=L.map(m,{scrollWheelZoom:false});
+   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+   const ms=pts.map((p,i)=>L.marker(p.c,{title:p.n,zIndexOffset:p.main?1000:0,icon:L.divIcon({className:'',html:`<span class="mk${p.main?' main':''}">${p.main?'☦':i+1}</span>`,iconSize:p.main?[34,34]:[26,26],iconAnchor:p.main?[17,17]:[13,13]})}).addTo(map).bindPopup(`<b>${p.n}</b>`));
+   map.fitBounds(L.featureGroup(ms).getBounds(),{padding:[30,30]});ms[0].openPopup();
+  }).catch(()=>{m.querySelector('.map-load')&&(m.querySelector('.map-load').textContent='—')})});
+ window.__maps();
  // feedback form
  const f=document.querySelector('form.fb');if(!f)return;const st=f.querySelector('.fb-status');
  f.addEventListener('submit',async e=>{e.preventDefault();
