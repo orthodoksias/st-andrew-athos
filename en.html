@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1a1c);--ink:light-dark(#1b2224,#e8ecea);--mute:light-dark(#55605f,#a8b3b1);
+--bg:light-dark(#fbf8f2,#0f1a1c);--ink:light-dark(#1b2224,#e8ecea);--mute:light-dark(#55605f,#a8b3b1);
 --deep:#163a3f;--deep2:#1f4c52;--gold:light-dark(#9a6b12,#d9a845);
---line:light-dark(#d9dfdd,#2a3a3c);--card:light-dark(#f3f6f5,#152325)}
+--line:light-dark(#e4dccb,#2a3a3c);--card:light-dark(#f4eee2,#152325);--paper:light-dark(#fffdf8,#132124)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -21,7 +21,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Serif
 a{color:var(--gold);text-underline-offset:2px}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1,h2,h3,h4{font-family:Alegreya,"Noto Serif",serif;line-height:1.12;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 18px;padding-top:8px}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 26px;padding-top:8px}
+h2::after{content:"";display:block;width:min(240px,60%);height:14px;margin-top:12px;
+ background:linear-gradient(var(--gold),var(--gold)) left 50%/calc(50% - 12px) 1px no-repeat,
+ linear-gradient(var(--gold),var(--gold)) right 50%/calc(50% - 12px) 1px no-repeat,
+ conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%,var(--gold) 0 75%,transparent 0) center/9px 9px no-repeat;opacity:.85}
+.pg-sub > h3:first-of-type::after{content:"";display:block;width:90px;height:1px;background:var(--gold);margin-top:14px;opacity:.7}
 h3{font-size:24px;margin:36px 0 12px}
 h4{font-size:19px;margin:24px 0 8px;color:var(--gold)}
 p{margin:0 0 14px;max-width:72ch}
@@ -29,6 +34,8 @@ p{margin:0 0 14px;max-width:72ch}
 .hero{position:relative;background:var(--deep);color:#fff}
 .hero img{display:block;width:100%;height:clamp(260px,46vw,560px);object-fit:cover;object-position:50% 55%}
 .hero .cap{position:absolute;inset:auto 0 0 0;padding:clamp(18px,3vw,40px) max(4vw,16px);background:linear-gradient(transparent,#0b1f22e6 55%)}
+.hero .cap::before{content:"☦";display:block;color:#d9a845;font-size:22px;line-height:1;margin-bottom:10px}
+.hero{border-bottom:3px double #d9a845}
 .hero h1{font-size:clamp(26px,3.6vw,46px);color:#fff;max-width:30ch}
 .hero .sub{font-size:clamp(15px,1.6vw,18px);color:#e3e7df;margin:10px 0 0;max-width:70ch}
 .hero .loc{font-size:14px;color:#c9d2cb;margin:6px 0 0}
@@ -50,6 +57,24 @@ nav.side ol ol{padding-left:12px;margin-top:2px}
 nav.side ol ol a{color:var(--mute);font-size:13.5px}
 nav.side ol ol a.on{color:var(--gold)}
 main section{border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:34px}
+/* paged reading: one rubric at a time (only when JS runs) */
+html.paged main section{border:0;padding:0;margin:0}
+html.paged main [data-pg].cur{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3.4vw,44px);box-shadow:0 1px 0 var(--line),0 12px 30px -24px #5a4320}
+html.paged [data-pg]:not(.cur){display:none}
+html.paged section:not(:has(.cur)):not(.cur){display:none}
+html.paged nav.side ol ol{display:none}
+html.paged nav.side li.open > ol{display:block}
+.crumb{font-size:14px;margin:0 0 6px}.crumb a{text-decoration:none}
+.pg-sub > h3:first-of-type{font-size:clamp(26px,3.2vw,34px);margin-top:0}
+.pager{display:none}
+html.paged .pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:40px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.35}
+.pager a{background:var(--paper)}.pager a:hover{border-color:var(--gold)}
+.pager small{display:block;color:var(--gold);font-size:13px;margin-bottom:3px}
+.pager .nx{grid-column:2;text-align:right}
+.pager-top{display:none}
+html.paged .pager-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:0 0 14px;color:var(--mute)}
+.pager-top a{text-decoration:none}
 /* blocks */
 .note{background:var(--card);border-radius:6px;padding:14px 18px;font-size:15px;margin:18px 0;max-width:72ch}
 .note b{color:var(--gold)}
@@ -68,7 +93,8 @@ ul.list{max-width:72ch;padding-left:20px}ul.list li{margin-bottom:10px}
 .minitoc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
 .minitoc a{border:1px solid var(--line);border-radius:16px;padding:3px 11px;font-size:14px;text-decoration:none;color:var(--ink)}
 .minitoc a:hover{border-color:var(--gold);color:var(--gold)}
-blockquote{margin:16px 0;padding:14px 20px;background:var(--card);border-left:3px solid var(--gold);font-style:italic;max-width:72ch;font-size:15.5px}
+blockquote{position:relative;margin:16px 0;padding:14px 20px 14px 44px;background:var(--card);border-left:3px solid var(--gold);font-style:italic;max-width:72ch;font-size:15.5px}
+blockquote::before{content:"«";position:absolute;left:12px;top:4px;font:700 34px Alegreya,serif;color:var(--gold);font-style:normal}
 .gal,.contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:14px 0 22px}
 .gal a{display:block;background:var(--card);border-radius:8px;padding:16px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
 .gal a:hover{border-color:var(--gold)}
@@ -89,8 +115,9 @@ form.fb button{justify-self:start;font:600 15px "Noto Serif",serif;min-height:44
 form.fb button:hover{background:var(--deep2)}
 .fb-status{font-size:14.5px;color:var(--gold);min-height:1.4em}
 .hp{position:absolute;left:-9999px}
-footer{background:var(--deep);color:#cfd6d0;font-size:14px;padding:26px max(4vw,16px)}
-footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
+footer{border-top:3px double #d9a845;text-align:center;background:var(--deep);color:#cfd6d0;font-size:14px;padding:26px max(4vw,16px)}
+footer p{max-width:none;margin:0 0 6px}
+footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-bottom:8px}footer a{color:#e7c26f}
 @media(max-width:960px){
  .layout{grid-template-columns:minmax(0,1fr)}
  nav.side{position:static;max-height:none;padding:0;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
@@ -99,6 +126,8 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 @media(max-width:600px){
  .timeline li{grid-template-columns:74px minmax(0,1fr)}
  .hero{display:flex;flex-direction:column}.langs{position:static;order:-1;padding:10px 16px;background:var(--deep)}.hero .cap{position:static;background:var(--deep)}.hero img{height:200px}
+ .pager a{padding:10px 12px;font-size:14px}
+ html.paged main [data-pg].cur{padding:18px 16px;border-radius:8px}
  .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}
 }
 </style>
@@ -111,8 +140,8 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 </header>
 <div class="layout">
 <nav class="side" aria-label="Sections"><details><summary>Contents</summary><ol><li><a href="#s1">1. History of the Skete</a><ol><li><a href="#s1-1">1.1. The site before the founding of the skete</a></li><li><a href="#s1-2">1.2. The Chronicle of St Andrew’s Skete, 1841–1864</a></li><li><a href="#s1-3">1.3. 1864–1970</a></li><li><a href="#s1-4">1.4. The Imperial Family and the skete</a></li><li><a href="#s1-5">1.5. The restoration of the skete</a></li></ol></li><li><a href="#s2">2. Superiors and dikaioi</a><ol><li><a href="#s2-0">2.1. Patriarchs Athanasios III and Seraphim II</a></li><li><a href="#s2-1">2.2. Abbot Vissarion (Tolmachev), 1849–1862</a></li><li><a href="#s2-2">2.3. Archimandrite Feodorit (Krestovnikov), 1862–1887</a></li><li><a href="#s2-3">2.4. Hieroschemamonk Feoklit (Pozdeev), 1887–1891</a></li><li><a href="#s2-4">2.5. Archimandrite Joseph (Belyaev), 1892–1908</a></li><li><a href="#s2-5">2.6. Archimandrite Ieronim (Silin), 1908–1920</a></li><li><a href="#s2-6">2.7. Archimandrite David (Mukhranov), 1913</a></li><li><a href="#s2-7">2.8. Schema-archimandrite Mitrofan (Shcherbakov), 1920–1949</a></li><li><a href="#s2-8">2.9. Schema-archimandrite Mikhail (Dmitriev), 1949–1965</a></li><li><a href="#s2-9">2.10. Hierodeacon Pavlos, 1992–2001</a></li><li><a href="#s2-10">2.11. Elder Ephraim, dikaios, 2001–2023</a></li><li><a href="#s2-11">2.12. Elder Nektarios, dikaios since 2023</a></li></ol></li><li><a href="#s3">3. Notable people</a><ol><li><a href="#s3-1">3.1. The founders: Vissarion and Varsonofy</a></li><li><a href="#s3-2">3.2. Andrei Nikolaevich Muravyov (1806–1874)</a></li><li><a href="#s3-3">3.3. Schemamonk Innokenty (Sibiryakov, 1860–1901), ktetor</a></li><li><a href="#s3-4">3.4. The architect Mikhail Arefyevich Shchurupov (1815–1901)</a></li><li><a href="#s3-5">3.5. Hieroschemamonk Antony (Bulatovich, 1870–1919)</a></li></ol></li><li><a href="#s4">4. The skete today</a><ol><li><a href="#s4-1">4.1. The skete’s subordination: Vatopedi, the Protaton and the Holy Community</a></li><li><a href="#s4-2">4.2. Vatopedi Monastery</a></li><li><a href="#s4-3">4.3. Russia and Athos: past and present</a></li><li><a href="#s4-4">4.4. Relations between the Patriarchate of Constantinople and the Russian Orthodox Church</a></li><li><a href="#s4-5">4.5. The skete today and Dikaios Nektarios</a></li><li><a href="#s4-6">4.6. For pilgrims</a></li></ol></li><li><a href="#s5">5. The Archive of St Andrew’s Skete</a><ol><li><a href="#s5-1">5.1. The Russian Archive on VKontakte</a></li></ol></li><li><a href="#s6">6. Photographs</a><ol><li><a href="#s6-1">6.1. Historical photographs of the skete before 1970</a></li><li><a href="#s6-2">6.2. Photographs of the present day</a></li></ol></li><li><a href="#s7">7. Holy relics, the Apostle Andrew and St Andrew’s communities</a><ol><li><a href="#s7-1">7.1. The Apostle Andrew the First-Called and the skete</a></li><li><a href="#s7-2">7.2. The holy relics of the skete</a></li><li><a href="#s7-3">7.3. Why the Orthodox venerate holy relics</a></li><li><a href="#s7-4">7.4. Related communities and churches</a></li></ol></li><li><a href="#s8">8. Contacts</a><ol><li><a href="#s8-1">8.1. Feedback</a></li></ol></li></ol></details></nav>
-<main>
-<section id="s1">
+<main data-prev="Previous" data-next="Next">
+<section id="s1"><div class="pg-intro" data-pg="s1">
 <h2>1. History of the Skete</h2>
 <ol class="timeline">
 <li><span class="y">1057</span><span>First mention of the monastery of Xystra (Xestos) on the site of the future skete</span></li>
@@ -129,14 +158,14 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 <li><span class="y">2023</span><span>Death of Dikaios Ephraim; election of Dikaios Nektarios</span></li>
 </ol>
 
-<h3 id="s1-1">1.1. The site before the founding of the skete</h3>
+</div><div class="pg-sub" data-pg="s1-1"><p class="crumb"><a href="#s1">1. History of the Skete</a></p><h3 id="s1-1">1.1. The site before the founding of the skete</h3>
 <p>The skete stands 500 metres north-west of Karyes, the administrative centre of the Holy Mountain. According to tradition, a hermit’s kellion already stood here in the 10th century. Later a small monastery dedicated to St Anthony the Great arose on the spot. Greek documents call it the “Monydrion of Xystra” (the little monastery of Xystra), and it is mentioned from 1057. The Protaton archives preserve the signatures of its abbots, the monk Neophytos (1377) and the monk Vikentios (1431). In the 15th century pirates ravaged the monastery, and only a modest kellion with a church of St Anthony the Great remained. Bishop Porfiry (Uspensky) reported that the kellion had been built by a shepherd-monk from Albania and belonged to the rented kellia of the Protaton.</p>
 <p><b>Patriarch Athanasios III Patelaros.</b> Born around 1597 in Rethymno, Crete, he became a monk on Athos and in 1631 Metropolitan of Thessaloniki. Around 1630 he acquired Xystra and spent much of his time there. He ascended the throne of Constantinople three times (1634, 1635, 1651–1652) and lost it each time through the intrigues of the Jesuits, the Ottoman authorities and his church opponents. On 5 July 1652 he abdicated of his own will, writing that “we withdrew from the Patriarchate by our own desire and good will”, and returned to his kellion. He then lived in Moldavia and in 1653 travelled to Moscow to ask Tsar Alexis and Patriarch Nikon for help for the Church of Constantinople. On the way back he died on 5 April 1654 in Lubny, at the Mgar Monastery of the Transfiguration, and was buried according to the rite of Ecumenical Patriarchs, in a sitting position. His relics became famous for miracles, and he is venerated as St Athanasios the Seated, Wonderworker of Lubny. His cell icon “Consolation in Sorrows and Afflictions” was kept at Vatopedi after his death and was returned to the skete in 1849.</p>
 <p><b>Patriarch Seraphim II (Aninas).</b> Born at the end of the 17th century in Delvinë (Epirus), he was Metropolitan of Philippopolis from 1746 and was elected Patriarch of Constantinople on 22 July 1757. In 1759 he established the Church-wide feast of the Apostle Andrew the First-Called on 30 November, invited Eugenios Voulgaris to head the Patriarchal Academy, and blessed the missionary preaching of St Kosmas of Aetolia. He was deposed on 26 March 1761, according to several sources for his pro-Russian sympathies, and withdrew to Athos. He lived at Pantokrator, then at Vatopedi, and then received the kellion of Xystra from Vatopedi. Here he built an elegant multi-storey house with a church of the Apostle Andrew the First-Called and St Anthony the Great, and a church of the Protection of the Mother of God. Because of its beauty the building was nicknamed the “Serai”, the “palace”. Seraphim was spiritually close to St Paisius Velichkovsky. During the Russo-Turkish war of 1768–1774 he supported the anti-Ottoman uprising, left with the Russian fleet in 1771, lived in Livorno and from 1776 in Russia. He died in 1779 at the same Mgar Monastery in Lubny and was buried at the feet of St Athanasios. Two patriarchs who left the throne for the same kellion came to rest in the same monastery.</p>
 <p><b>From the “Serai” to the Russian monks.</b> After Athanasios’s death the kellion passed to the Protaton. In 1660 the Protaton, burdened with debt, sold Xystra and two other kellia to Vatopedi for 749 lev; in 1700 Vatopedi sold it to the monks Stephanos and Anthimos for 370 lev. After Seraphim’s departure, the archdeacon who managed the property handed the Serai over to Vatopedi, and in 1784 the monks Symeon and Matthew bought the kellion for 1,200 lev. During the Greek uprising of 1821–1832 the kellion changed hands repeatedly and fell into neglect. In 1841 its owner was the monk Ignatios (Iakovos in the great schema).</p>
 <div class="note"><b>Discrepancies in the sources.</b> The Chronicle dates Athanasios’s acquisition of the kellion to 1630, while the Orthodox Encyclopedia speaks of the kellion being rebuilt for the patriarch after 1652. Sources date Seraphim II’s purchase of the kellion to 1761, 1766 or 1768, and his death to 18 January or 7 December 1779.</div>
 
-<h3 id="s1-2">1.2. The Chronicle of St Andrew’s Skete, 1841–1864</h3>
+</div><div class="pg-sub" data-pg="s1-2"><p class="crumb"><a href="#s1">1. History of the Skete</a></p><h3 id="s1-2">1.2. The Chronicle of St Andrew’s Skete, 1841–1864</h3>
 <p>The “Chronicle of the Russian Skete of St Andrew on Athos” was published in St Petersburg in 1911. It covers the history of the community from the purchase of the Serai kellion to the glorification of the icon “Consolation in Sorrows and Afflictions”. In 1983 the priest Vladimir (Malchenko) issued a reprint in Canada. In 2024 Vatopedi Monastery published a second, expanded edition based on the documents of the Russian Archive of St Andrew’s Skete, in Russian and separately in Greek. A summary of the edition follows.</p>
 <nav class="minitoc"><a href="#s1-2-0">Prefaces</a><a href="#s1-2-1">I</a><a href="#s1-2-2">II</a><a href="#s1-2-3">III</a><a href="#s1-2-4">IV</a><a href="#s1-2-5">V</a><a href="#s1-2-6">VI</a><a href="#s1-2-7">VII</a><a href="#s1-2-8">VIII</a><a href="#s1-2-9">IX</a><a href="#s1-2-10">X</a><a href="#s1-2-11">XI</a><a href="#s1-2-12">XII</a><a href="#s1-2-13">XIII</a><a href="#s1-2-14">XIV</a><a href="#s1-2-15">Appendices</a></nav>
 
@@ -176,7 +205,7 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 <h4 id="s1-2-15">Appendices</h4>
 <p>The 2024 edition is supplemented with documents from the Russian Archive of St Andrew’s Skete: a description of the skete’s location and natural setting; the Rule (typikon) of the skete; the testament of Elder Vissarion; “Notes of a Russian eyewitness from the Holy Mountain of Athos” on the consecration of the church of St Peter of Moscow; Elder Feodorit’s address on his election as abbot; and the sources of the illustrations.</p>
 
-<h3 id="s1-3">1.3. 1864–1970</h3>
+</div><div class="pg-sub" data-pg="s1-3"><p class="crumb"><a href="#s1">1. History of the Skete</a></p><h3 id="s1-3">1.3. 1864–1970</h3>
 <p><b>Organisation of the skete.</b> Under the act of 1849, confirmed by a charter of Patriarch Anthimos IV, the skete was subject to Vatopedi, paid it 1,500 lev a year and could have a seal depicting the Apostle Andrew and St Anthony the Great. The abbot was elected by the brethren and confirmed by Vatopedi. An act of 1879 recognised the community as the “Russian Coenobitic Skete of St Andrew” and allowed it to increase its brotherhood to 150 or more. Bishop Porfiry (Uspensky), who visited in 1858, described a strict rule: matins at night, the liturgy with the reading of the list of benefactors, panikhidas for the ktetors every Saturday, obediences in silence, unlocked cells, and a ban on keeping money or food.</p>
 <p><b>Construction.</b> Under Abbot Feodorit (1862–1887) the skete built the Church of All Saints and of the Athonite Saints in the cemetery, a building for the unceasing reading of the Psalter, and a six-storey building with churches dedicated to the icon “Consolation in Sorrows and Afflictions” and to the Great Martyr Panteleimon (consecrated 1871), with a hospital and a guesthouse. On 16 June 1867 Grand Duke Alexei Alexandrovich laid the foundation stone of the cathedral of the Apostle Andrew the First-Called. Fundraising for the cathedral began in 1877 and building in 1881; in 1891 the design was entrusted to the architect M. A. Shchurupov, work resumed in 1893, and on 16 June 1900 (other sources say 16 July) the cathedral was consecrated by Patriarch Joachim III with Bishop Arseny (Stadnitsky) of Volokolamsk. The cathedral holds about 5,000 people and is the largest church on Athos. In 1904 its lower church of St Alexis of Moscow was consecrated. Other churches followed: St Nicholas and the Three Hierarchs (1882), the Trinity refectory church, the Dormition church (1889), a hospital building with the church of St Innocent of Irkutsk funded by Schemamonk Innokenty (Sibiryakov), the church of the Prophet Elijah at the mill, and a ktetors’ church in memory of the founders.</p>
 <p><b>Flourishing.</b> In 1903 about 500 monks lived in the skete, in 1912 about 700. Every weekend 100–300 hermits came, and on patronal feasts up to 2,000 people. There were workshops for icon painting, carpentry, metalwork and tailoring, a photographic studio, a hospital and a pharmacy. From 1887 the skete published the journal “Instructions and Consolations of the Holy Christian Faith” and printed the “Athonite Leaflets”. In 1878 the Treaty of San Stefano gave the skete the standing of a monastery, but the Congress of Berlin cancelled that article; in 1914 Constantinople refused to raise its status.</p>
@@ -187,7 +216,7 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 <h4 id="s1-3-2">Decline and the “Hellenisation” of Athos</h4>
 <p>Under the Treaty of Bucharest of 1913 Athos became part of Greece. In 1914 the Turks closed the Straits and communication with Odessa was cut; some monks were mobilised for the front. After 1917 the metochia in St Petersburg, Odessa and Rostov were seized, accounts confiscated, and donations ceased. The Charter of the Holy Mountain of 1924, ratified by Greek law on 10 September 1926, declared all Athonite monks Greek subjects. Non-Greeks could obtain citizenship only after ten years on the Mountain, and the former privileges of the Slavic monasteries were abolished. From 1926 to 1955 Soviet citizens were barred from entering Athonite monasteries; after that, entry was possible only with the personal permission of the Patriarch of Constantinople. The historian M. V. Shkarovsky regards this policy as a deliberate reduction of Russian monasticism. The number of Russian monks on Athos fell from about 5,000 in 1912 to 2,110 in 1920 and about 700 in 1938. St Andrew’s Skete had about 200 monks in 1917, about 100 in 1929 and only 5 in 1965; the average age of a Russian Athonite monk reached 78. In July 1958 a three-day fire destroyed the western building, most of the library and the oldest part of the community. In 1971 the monk Sampson, the last Russian resident, died, and the skete passed into the possession of Vatopedi.</p>
 
-<h3 id="s1-4">1.4. The Imperial Family and the skete</h3>
+</div><div class="pg-sub" data-pg="s1-4"><p class="crumb"><a href="#s1">1. History of the Skete</a></p><h3 id="s1-4">1.4. The Imperial Family and the skete</h3>
 <p>The Russian Imperial House was the skete’s chief patron throughout its Russian era. For the Romanovs, support for the community next to Karyes had both personal religious and state significance.</p>
 <ul class="list">
 <li><b>Grand Duke Konstantin Nikolaevich.</b> On 15 July 1845 the 18-year-old son of Nicholas I became the first Romanov to visit the Holy Mountain, and he called at the then poor Serai kellion. After his visit a petition was put to the Patriarch of Constantinople to turn the kellion into a skete. His correspondence with Athonite superiors is kept in the State Archive of the Russian Federation (fond 722).</li>
@@ -199,7 +228,7 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 <li><b>Grand Dukes Sergei Alexandrovich and Konstantin Konstantinovich</b> also supported the community; the church of the Odessa metochion was dedicated to St Sergius of Radonezh, the patron saint of Sergei Alexandrovich.</li>
 </ul>
 
-<h3 id="s1-5">1.5. The restoration of the skete</h3>
+</div><div class="pg-sub" data-pg="s1-5"><p class="crumb"><a href="#s1">1. History of the Skete</a></p><h3 id="s1-5">1.5. The restoration of the skete</h3>
 <p>After the death in 1971 of Sampson, the last Russian monk, Vatopedi appointed a caretaker to the skete, but the burnt building became an open door for thieves. By the early 1980s every building except the cathedral was half-ruined: walls and ceilings were collapsing and vegetation was breaking up the masonry. For about twenty years the huge complex stood empty.</p>
 <p>In 1992, by decision of Vatopedi, a small group of Greek monks settled in the skete, led by Hierodeacon Pavlos, a professional restorer, who began conserving the buildings. In 1999 the skete solemnly marked its 150th anniversary: the French Institute in Thessaloniki held an exhibition of photographs from the skete’s own studio from the turn of the 19th and 20th centuries, and a jubilee album was published in Athens. In 2001 the first community was succeeded by a new Greek-speaking brotherhood led by Elder Ephraim, who governed the skete until his death in 2023. In 2003 the skete’s archive was moved to Vatopedi.</p>
 <p>The work has been funded by Vatopedi and by donations from pilgrims and benefactors, since the skete, as a dependency, has no economic base of its own. The old kyriakon with the church of Sts Andrew and Anthony and the lower church of the Protection have been restored for worship; the cathedral with its Odessa iconostasis is in use; and the Athonias school occupies one of the buildings. Much of the buildings and many of the 18 churches of the early 20th century still await restoration; according to reports from 2017, the pre-revolutionary bells have not been raised into the bell tower.</p>
@@ -219,9 +248,9 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 <li><a href="https://pravoslavie.ru/109101.html">Pravoslavie.ru: “This paradise”: everyday life at St Andrew’s Skete (2017)</a> (in Russian)</li>
 <li><a href="https://www.vatopedi.gr/en/agion-oros/i-skiti-tou-agiou-andreou-serai/">Vatopedi Monastery: The Skete of St Andrew (Serai)</a> (in English)</li>
 </ol></div>
-</section>
+</div></section>
 
-<section id="s2">
+<section id="s2" data-pg="s2">
 <h2>2. Superiors and dikaioi</h2>
 <p>The dikaios (Greek δίκαιος) is the head of a skete. In the Russian skete the superior held the rank of abbot (hegumen) from 1857; he was elected by the brethren and confirmed by Vatopedi. Below are the heads of the kellion and the skete from the patriarchs who founded the Serai to the present day.</p>
 <table class="stack"><thead><tr><th>Superior</th><th>Years</th></tr></thead><tbody>
@@ -274,28 +303,28 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 </ol></div>
 </section>
 
-<section id="s3">
+<section id="s3"><div class="pg-intro" data-pg="s3">
 <h2>3. Notable people</h2>
 <h3 id="s3-1">3.1. The founders: Vissarion and Varsonofy</h3>
 <p>The Chronicle calls the life of the two elders, “joined from their youth by the bonds of spiritual friendship in Christ”, a feat rarely met in the history of asceticism. <b>Varsonofy</b> (Vasily Vavilov, 1797–1850) came from the merchant class of Dmitrovsk in Oryol province; <b>Vissarion</b> (Vasily Tolmachev, 1808–1862) came from a family of Moscow merchants and was born in the Venev district of Tula province. Both were formed at the Beloberezhskaya Hermitage under Elder Serapion, came to Athos in 1829, lived seven years in the desert with the elders Arseny and Charalampos, received the great schema in 1834 and were later ordained hieromonks. After their expulsion from the Skete of the Prophet Elijah they resolved to create a Russian coenobium and in 1841 bought the Serai kellion. Varsonofy was the skete’s treasurer; he died in 1850, just after the skete was confirmed, as he had foretold: “if the skete is established, I shall be the first to lie in it.” Vissarion became the first abbot and died on 26 April 1862. Their skulls, kept in the ossuary, are amber-coloured. At the beginning of the 20th century a ktetors’ church dedicated to Sts Vissarion and Varsonofy, their patron saints, was consecrated in the skete.</p>
 <p>The founders’ closest helpers were Vissarion’s brother, the Moscow merchant Ivan Maximovich Tolmachev (†1851), whose funds made the founding of the community possible, and the future abbot Feodorit.</p>
 
-<h3 id="s3-2">3.2. Andrei Nikolaevich Muravyov (1806–1874)</h3>
+</div><div class="pg-sub" data-pg="s3-2"><p class="crumb"><a href="#s3">3. Notable people</a></p><h3 id="s3-2">3.2. Andrei Nikolaevich Muravyov (1806–1874)</h3>
 <p>A chamberlain of the imperial court, spiritual writer and church historian, author of “A Journey to the Holy Places in 1830”, who served in the Synod and the Ministry of Foreign Affairs. Metropolitan Arseny of Kiev described the main work of his life as “the office of a defender of Orthodoxy”. He was ktetor of two Athonite communities, Zografou and St Andrew’s Skete.</p>
 <p>In August 1849 Muravyov came to Athos with Ambassador V. P. Titov. Vissarion’s brother, Ivan Tolmachev, had asked him beforehand to call at the Serai. Muravyov stayed on the Mountain and conducted difficult negotiations with the representatives of the monasteries in Karyes. He persuaded Vatopedi that the skete would remain its dependency and won the support of Hilandar, St Panteleimon, Zografou, Pantokrator and Esphigmenou. On 13 September 1849 Vatopedi agreed, and Muravyov became ktetor of the new skete. His patron saint, the Apostle Andrew the First-Called, who blessed Rus’, gave the skete its name. He described his efforts in his “Letters from the East” and in the booklet “The New Russian Skete of the Holy Apostle Andrew the First-Called on Athos” (1852), which made the community known in Russia.</p>
 <p>Muravyov obtained permission for the skete to collect donations in Russia (1851), corresponded with the brethren and brought benefactors to the skete. In May 1874 he came for the skete’s 25th anniversary and handed over the ktetorship to Ambassador Count N. P. Ignatiev. He died in Kiev on 18 August 1874 and was buried in St Andrew’s Church, which he had cared for over many years.</p>
 
-<h3 id="s3-3">3.3. Schemamonk Innokenty (Sibiryakov, 1860–1901), ktetor</h3>
+</div><div class="pg-sub" data-pg="s3-3"><p class="crumb"><a href="#s3">3. Notable people</a></p><h3 id="s3-3">3.3. Schemamonk Innokenty (Sibiryakov, 1860–1901), ktetor</h3>
 <p>Innokenty Mikhailovich Sibiryakov was born on 30 October 1860 in Irkutsk, the son of the gold-mining magnate Mikhail Alexandrovich Sibiryakov, founder of Bodaibo. Orphaned early, at 15 he received about 875,000 roubles and shares in gold-mining companies. He became one of Russia’s greatest patrons: he supported dozens of students, gave 50,000 roubles to Russia’s first Women’s Medical Institute, supported the Higher Courses for Women, founded a free public library in Tomsk, funded museums and libraries in Siberia and the Yakut (“Sibiryakov”) Expedition, spent more than 600,000 roubles on publishing scholarly and literary works, and set up a fund of 420,000 roubles for pensions for mine workers. His relatives tried to have him declared insane for giving away his fortune.</p>
 <p>After a journey to Europe in 1890 he turned to the Church. His spiritual father was Archimandrite David (Mukhranov), who served at the skete’s St Petersburg metochion. Before leaving the world Sibiryakov handed over about 2.4 million roubles: Archimandrite David gave half to poor monasteries and directed the other half to St Andrew’s Skete. On 1 October 1896 Sibiryakov received the rasophore at the St Petersburg metochion, on 28 November 1898 the mantle at the skete with the name John, and on 14 August 1899 the great schema with the name Innokenty. His funds completed the cathedral of the Apostle Andrew and built the hospital building with the churches of St Innocent of Irkutsk and other saints, a cell with churches of St Michael of Klopsko, the Great Martyr Barbara and St David of Thessaloniki, a building with a library and a guest refectory, the ktetors’ church in memory of the founders, and a kellion at Karoulia. As early as 1868 Bishop Alexander of Poltava had foretold that God would send “a benefactor from Siberia, namesake of St Innocent”, who would build a church and a hospital.</p>
 <p>Schemamonk Innokenty died on 6 November 1901, aged 41, and was buried by the west wall of the cathedral next to the first abbot. Three years later his remains were found to be wax-coloured; his skull now rests in the cathedral sanctuary with the inscription “ktetor”. The Diocese of Irkutsk is gathering materials for his glorification.</p>
 
-<h3 id="s3-4">3.4. The architect Mikhail Arefyevich Shchurupov (1815–1901)</h3>
+</div><div class="pg-sub" data-pg="s3-4"><p class="crumb"><a href="#s3">3. Notable people</a></p><h3 id="s3-4">3.4. The architect Mikhail Arefyevich Shchurupov (1815–1901)</h3>
 <p>Born on 15 July 1815 in Arensburg (now Kuressaare, Estonia), he graduated from the Academy of Arts and spent many years in Italy as a pensioner of the Academy (his work from those years is the tombstone of Karl Bryullov in Rome); he became an Academician of architecture. From 1863 he devoted himself to church building. In St Petersburg he built the churches of Sts Boris and Gleb on the Kalashnikovskaya embankment, of the Smolensk icon of the Mother of God and of the Exaltation of the Cross; he built churches in Rybinsk and in the Novgorod and Pskov provinces, a church in Sura commissioned by St John of Kronstadt, and the Resurrection Cathedral in Tokyo. In the era of the “Russian style” he remained faithful to the academic school and to Renaissance and Romanesque motifs. The St Petersburg architectural historian N. A. Yakovlev, who has studied his work, calls him “a quarrelsome lover of truth and a tireless builder”.</p>
 <p><b>Work on the cathedral.</b> Founded in 1867, the cathedral stood unfinished for a long time: funds sufficed only for the foundations and the basement. In April 1891 the skete’s representatives, Hieromonks Joseph (Belyaev) and David (Mukhranov), signed a contract with the 75-year-old architect: “to travel to the Athonite community… and there, in accordance with the existing foundation, to draw up a plan of the stone cathedral church with a bell tower, the façades and sections, and also a design of the iconostasis”. After inspecting the site, Shchurupov found the foundations “correct and very careful”, but the basement built “hastily and without observing the basic rules”, and recommended rebuilding it. He advised using brick rather than the layered Athonite stone. The cathedral was conceived as a three-aisled basilica with a group of faceted domes over the sanctuary and a bell tower above the west entrance; for the façades the architect chose Renaissance motifs. Construction resumed on 3 May 1893. On site it was directed by the Constantinople architect Ya. G. Gkocho under Abbot Joseph’s supervision, while Shchurupov oversaw the work through drawings and correspondence. The iconostasis was made to his designs in St Petersburg by the craftsman V. E. Kondratyev; the brethren carried it by hand from the pier at Dafni. The icons of the main tier and the painting of the domes were done by the St Petersburg artist Tronin. The iconostasis was installed on 1 July 1899, and the cathedral was consecrated in 1900.</p>
 <p>In N. A. Yakovlev’s assessment, the architect achieved a sense of monumentality “not so much through the great size of the church as through the expressiveness and terseness of its forms and the clarity of its horizontal divisions”, and he caught the “compact and free ‘southern’ building” of the Athonite monasteries, so that the cathedral “does not strike a discordant note in this many-voiced choir”. Shchurupov died in 1901, a year after the consecration of his greatest work.</p>
 
-<h3 id="s3-5">3.5. Hieroschemamonk Antony (Bulatovich, 1870–1919)</h3>
+</div><div class="pg-sub" data-pg="s3-5"><p class="crumb"><a href="#s3">3. Notable people</a></p><h3 id="s3-5">3.5. Hieroschemamonk Antony (Bulatovich, 1870–1919)</h3>
 <p>Alexander Ksaveryevich Bulatovich was born on 26 September 1870 in Oryol, the son of a major general. He graduated among the best from the Alexander Lyceum and joined the Life Guard Hussar Regiment. In 1896–1899 he was in Ethiopia with a Red Cross mission, became a confidant of Negus Menelik II, was the first European to describe Kaffa, and mapped part of the river system of the south-western Ethiopian Highlands, for which he received the silver medal of the Russian Geographical Society. In 1900 he fought in China and was awarded the Order of St Anne and the Legion of Honour.</p>
 <p>In 1903, under the influence of St John of Kronstadt, he left the army and went to Athos, first to St Panteleimon Monastery and then to St Andrew’s Skete. There he received the great schema with the name Antony on 8 March 1907 and was ordained on 8 May 1910. Under obedience to Abbot Joseph he compiled the skete’s “Chronicle” from archival documents, published in 1911 (see <a href="#s1-2">1.2</a>).</p>
 <p>In 1912, at Abbot Ieronim’s request, he examined Schemamonk Hilarion’s book “On the Mountains of the Caucasus”. At first he condemned it, but he then became the chief apologist of the Name-glorifiers and wrote the “Apology of Faith in the Name of God and in the Name Jesus” (Moscow, 1913). For refusing to burn it he was suspended from serving, and in February 1913 he left Athos for ever (see <a href="#s1-3-1">The Name-glorifiers and the skete</a>). In Russia he obtained an audience with Nicholas II and continued to defend the Name-glorifiers. In the First World War he served as a regimental priest and led soldiers into attack, for which he was awarded a pectoral cross on the ribbon of St George. After 1917 he lived on the family estate of Lutsykivka in Kharkov province, where on the night of 6 December 1919 he was killed by robbers while defending a woman.</p>
@@ -310,9 +339,9 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 <li><a href="https://azbyka.ru/otechnik/Ilarion_Alfeev/svjashennaja-tajna-tserkvi/7_1">Metropolitan Hilarion (Alfeyev). The Sacred Mystery of the Church: the Name-glorifiers</a> (in Russian)</li>
 <li><a href="https://vk.ru/r_a_a_s">Russian Archive of St Andrew’s Skete (VKontakte): articles by N. A. Yakovlev on Shchurupov</a> (in Russian)</li>
 </ol></div>
-</section>
+</div></section>
 
-<section id="s4">
+<section id="s4" data-pg="s4">
 <h2>4. The skete today</h2>
 <h3 id="s4-1">4.1. The skete’s subordination: Vatopedi, the Protaton and the Holy Community</h3>
 <p>Mount Athos is a self-governing part of the Greek state (Article 105 of the Greek Constitution). It is governed by its 20 “ruling” (kyriarchal) monasteries, which alone own the land of the Mountain. Each monastery sends a representative (antiprosopos) to the Holy Community, which sits at the Protaton in Karyes; executive power belongs to the four-member Holy Epistasia. The state is represented by a civil governor.</p>
@@ -343,7 +372,7 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 </ol></div>
 </section>
 
-<section id="s5">
+<section id="s5" data-pg="s5">
 <h2>5. The Archive of St Andrew’s Skete</h2>
 <p>The skete maintained a vast correspondence with bishops, monks, members of the imperial family, aristocrats and ordinary believers all over Russia. The archive miraculously survived the fire of 1958, which destroyed the library. After 1971 the documents left in the burnt building were scattered by thieves and damaged by damp. In 2003, with the blessing of the Abbot of Vatopedi, Archimandrite Ephraim, the main part of the archive was moved to Vatopedi, where the brethren are restoring and cataloguing it. It is now called the Russian Archive of St Andrew’s Skete (RAAS).</p>
 <p>The archive holds hundreds of thousands of letters, manuscripts, business papers and drawings. Among them are letters of St John of Kronstadt, A. N. Muravyov, P. I. Sevastyanov, St Isaiah (Gomolko), K. N. Leontiev, Princess Nadezhda Meshcherskaya and Greek elders. There are up to half a million letters requesting prayers of commemoration, and diptych books; correspondence with the metochia up to the 1930s; documents of the Name-glorifier controversy; the personal archive of A. Pavlovsky (about 12,000 sheets); and letters from émigrés in Europe, the USA, Canada, India, Brazil and Australia. The first result of work on the archive was the 2024 edition of the Chronicle.</p>
@@ -357,7 +386,7 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 </ol></div>
 </section>
 
-<section id="s6">
+<section id="s6" data-pg="s6">
 <h2>6. Photographs</h2>
 <h3 id="s6-1">6.1. Historical photographs of the skete before 1970</h3>
 <p>The skete had its own photographic studio; its pictures from the turn of the 19th and 20th centuries were shown at an exhibition in Thessaloniki in 1999–2000. The Russian State Historical Archive keeps an album of views of the skete from the early 20th century, and in 1914 an “Album of Views of the Russian Skete of St Andrew on Athos” was published in Odessa. Photographs will be added to this section.</p>
@@ -367,7 +396,7 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 <div class="ph-empty">Coming soon</div>
 </section>
 
-<section id="s7">
+<section id="s7" data-pg="s7">
 <h2>7. Holy relics, the Apostle Andrew and St Andrew’s communities</h2>
 <h3 id="s7-1">7.1. The Apostle Andrew the First-Called and the skete</h3>
 <p>Andrew, brother of the Apostle Peter and a fisherman from Bethsaida, was the first of the apostles to follow Christ and is therefore called the First-Called. According to tradition he preached around the Black Sea, in Asia Minor and in Greece and was crucified at Patras. The Church of Constantinople honours him as its founder, and the Russian chronicle preserves the tradition of his journey along the Dnieper and his blessing of the hills of Kiev; the Apostle Andrew is the patron saint of Russia. It was Patriarch Seraphim II, builder of the Serai, who in 1759 established the Church-wide feast of the Apostle Andrew and dedicated the church of his kellion to him. The Russian monks kept this dedication, and A. N. Muravyov, whose patron saint he was, obtained skete status for the community. In this way the skete joined Constantinople, Athos and Russia.</p>
@@ -393,7 +422,7 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 </ol></div>
 </section>
 
-<section id="s8">
+<section id="s8" data-pg="s8">
 <h2>8. Contacts</h2>
 <div class="contact">
 <div><b>St Andrew’s Skete</b>63086 Karyes, Mount Athos, Greece<br>Bookings and information:<br><a href="mailto:seraiskiti@gmail.com">seraiskiti@gmail.com</a><br>Tel.: <span class="nowrap">+30 23770 23824</span></div>
@@ -406,18 +435,45 @@ footer p{max-width:none;margin:0 0 6px}footer a{color:#e7c26f}
 
 </main>
 </div>
-<footer><p>Unofficial historical and information website of St Andrew’s Skete on the Holy Mountain of Athos. Bookings and information: <a href="mailto:seraiskiti@gmail.com">seraiskiti@gmail.com</a></p><p><a href="#">Top ↑</a></p></footer>
+<footer><p>Unofficial historical and information website of St Andrew’s Skete on the Holy Mountain of Athos. Bookings and information: <a href="mailto:seraiskiti@gmail.com">seraiskiti@gmail.com</a></p><p><a href="#" class="totop">Top ↑</a></p></footer>
 <script>
 (function(){
  // keep the section when switching language
  document.querySelectorAll('.langs a').forEach(a=>a.addEventListener('click',e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute('href')+location.hash}}));
- // sidebar: open on desktop, highlight current section
+ // sidebar: open on desktop, close on mobile after choosing
  const d=document.querySelector('nav.side details');
  const mq=matchMedia('(min-width:961px)');const set=()=>{if(mq.matches)d.open=true};set();mq.addEventListener('change',set);
  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!mq.matches)d.open=false}));
- const links=[...d.querySelectorAll('a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
- const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');const p=a.closest('ol ol');if(p)p.previousElementSibling.classList.add('on')}}})},{rootMargin:'0px 0px -75% 0px'});
- map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)});
+ // paged reading: show one rubric at a time, routed by #hash
+ const pages=[...document.querySelectorAll('main [data-pg]')];if(!pages.length)return;
+ document.documentElement.classList.add('paged');
+ const main=document.querySelector('main'),lay=document.querySelector('.layout');
+ const title=pg=>{const h=pg.querySelector('h2,h3');return h?h.textContent.trim():''};
+ const pager=document.createElement('nav');pager.className='pager';main.appendChild(pager);
+ const top=document.createElement('div');top.className='pager-top';main.prepend(top);
+ const links=[...d.querySelectorAll('a')];
+ const lab=main.dataset;
+ function show(id,jump){
+  let el=id&&document.getElementById(id);let pg=el&&el.closest('[data-pg]');
+  if(!pg&&el&&el.matches('section'))pg=el.querySelector('[data-pg]');
+  if(!pg){pg=pages[0];el=null}
+  pages.forEach(p=>p.classList.toggle('cur',p===pg));
+  const i=pages.indexOf(pg),pr=pages[i-1],nx=pages[i+1];
+  const a=(p,c,l)=>p?`<a class="${c}" href="#${p.dataset.pg}"><small>${l}</small>${title(p)}</a>`:'';
+  pager.innerHTML=a(pr,'pv','← '+lab.prev)+a(nx,'nx',lab.next+' →');
+  top.innerHTML=`<span>${i+1} / ${pages.length}</span><span>${pr?`<a href="#${pr.dataset.pg}">← ${lab.prev}</a>`:''}${pr&&nx?' · ':''}${nx?`<a href="#${nx.dataset.pg}">${lab.next} →</a>`:''}</span>`;
+  // sidebar state
+  const pid=pg.dataset.pg,sid=pid.split('-')[0];
+  links.forEach(l=>{const h=l.getAttribute('href').slice(1);l.classList.toggle('on',h===pid||h===sid||(el&&h===el.id));l.parentElement.classList.toggle('open',h===sid)});
+  document.title=document.title.split(' · ').pop();if(i>0)document.title=title(pg)+' · '+document.title;
+  if(!jump)return;
+  const head=!el||el===pg||el.matches('section')||el===pg.querySelector('h2,h3');
+  if(head){if(jump==='nav'||scrollY>lay.offsetTop)window.scrollTo({top:lay.offsetTop,behavior:'instant'})}
+  else el.scrollIntoView({behavior:'instant'});
+ }
+ show(location.hash.slice(1),location.hash?'nav':false);
+ addEventListener('hashchange',()=>show(location.hash.slice(1),'nav'));
+ document.querySelectorAll('a.totop').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo(0,0)}));
  // feedback form
  const f=document.querySelector('form.fb');if(!f)return;const st=f.querySelector('.fb-status');
  f.addEventListener('submit',async e=>{e.preventDefault();
