@@ -503,7 +503,7 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
 <div class="contact">
 <div><b>Свято-Андреевский скит</b>63086 Карея, Святая Гора Афон, Греция<br>Бронирование и информация:<br><a href="mailto:seraiskiti@gmail.com">seraiskiti@gmail.com</a><br>Тел.: <span class="nowrap">+30 23770 23824</span></div>
 <div><b>Бюро паломников Афона</b>Уранополи: <span class="nowrap">+30 23770 71421</span><br>Салоники: <span class="nowrap">+30 2310 833733</span></div>
-<div><b>Страница Андреевского скита в русской соцсети Вконтакте</b><a href="https://vk.ru/r_a_a_s">vk.ru/r_a_a_s</a></div>
+<div><b>Неофициальная страница Андреевского скита в русской соцсети Вконтакте</b><a href="https://vk.ru/r_a_a_s">vk.ru/r_a_a_s</a></div>
 </div>
 <h3 id="s8-map">8.1. Как добраться: карта</h3>
 <p>Скит стоит на северной окраине Кареи, столицы Святой Горы, в нескольких минутах ходьбы от Протата. Паломники приплывают паромом из Уранополи в порт Дафни, оттуда автобус идёт в Карею. Скит относится к монастырю Ватопед на северо-восточном побережье.</p>
@@ -511,7 +511,7 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
 <ol class="map-legend"><li class="main">Свято-Андреевский скит (Серай)</li><li>Карея и Протат</li><li>Монастырь Ватопед</li><li>Порт Дафни</li><li>Уранополи: паром и Бюро паломников</li></ol>
 <p class="map-link"><a href="https://www.openstreetmap.org/?mlat=40.2621&amp;mlon=24.2444#map=14/40.2621/24.2444">Открыть на OpenStreetMap ↗</a></p>
 <h3 id="s8-1">8.2. Обратная связь</h3>
-<p>Напишите нам: вопросы, уточнения и дополнения к материалам сайта.</p><form class="fb" data-off="Форма пока не подключена: отправка заработает в ближайшее время." data-ok="Спасибо! Сообщение отправлено." data-err="Не удалось отправить сообщение. Попробуйте позже."><label>Имя<input name="name" autocomplete="name" required></label><label>Электронная почта (необязательно)<input name="email" type="email" autocomplete="email"></label><label>Сообщение<textarea name="message" required></textarea></label><label class="hp" aria-hidden="true">x<input name="botcheck" tabindex="-1" autocomplete="off"></label><button type="submit">Отправить</button><div class="fb-status" role="status"></div></form>
+<p>Напишите нам: вопросы, уточнения и дополнения к материалам сайта.</p><form class="fb" data-subj="Сообщение с сайта Андреевского скита (ru)" data-off="Форма пока не подключена: отправка заработает в ближайшее время." data-ok="Спасибо! Сообщение отправлено." data-err="Не удалось отправить сообщение. Попробуйте позже."><label>Имя<input name="name" autocomplete="name" required></label><label>Электронная почта (необязательно)<input name="email" type="email" autocomplete="email"></label><label>Сообщение<textarea name="message" required></textarea></label><label class="hp" aria-hidden="true">x<input name="_honey" tabindex="-1" autocomplete="off"></label><button type="submit">Отправить</button><div class="fb-status" role="status"></div></form>
 </section>
 
 
@@ -570,12 +570,12 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
   }).catch(()=>{m.querySelector('.map-load')&&(m.querySelector('.map-load').textContent='—')})});
  window.__maps();
  // feedback form
- const f=document.querySelector('form.fb');if(!f)return;const st=f.querySelector('.fb-status');
+ const f=document.querySelector('form.fb');if(!f)return;const ep='https://formsubmit.co/ajax/'+atob('b3J0aG9kb2tzaWFzQGdtYWlsLmNvbQ==');const st=f.querySelector('.fb-status');
  f.addEventListener('submit',async e=>{e.preventDefault();
-  if(!f.getAttribute('action')){st.textContent=f.dataset.off;return}
   if(f.querySelector('.hp input').value)return;
-  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-   if(r.ok){f.reset();st.textContent=f.dataset.ok}else st.textContent=f.dataset.err}catch(_){st.textContent=f.dataset.err}});
+  const fd=new FormData(f);fd.append('_subject',f.dataset.subj);fd.append('_template','table');fd.append('_captcha','false');
+  try{const r=await fetch(ep,{method:'POST',body:fd,headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.success!=='false'&&j.success!==false){f.reset();st.textContent=f.dataset.ok}else st.textContent=f.dataset.err}catch(_){st.textContent=f.dataset.err}});
 })();
 </script>
 </body>

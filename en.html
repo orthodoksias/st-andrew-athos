@@ -503,7 +503,7 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
 <div class="contact">
 <div><b>St Andrew’s Skete</b>63086 Karyes, Mount Athos, Greece<br>Bookings and information:<br><a href="mailto:seraiskiti@gmail.com">seraiskiti@gmail.com</a><br>Tel.: <span class="nowrap">+30 23770 23824</span></div>
 <div><b>Mount Athos Pilgrims’ Bureau</b>Ouranoupoli: <span class="nowrap">+30 23770 71421</span><br>Thessaloniki: <span class="nowrap">+30 2310 833733</span></div>
-<div><b>Page of the Skete of St Andrew on the Russian social network VKontakte</b><a href="https://vk.ru/r_a_a_s">vk.ru/r_a_a_s</a> (in Russian)</div>
+<div><b>Unofficial page of the Skete of St Andrew on the Russian social network VKontakte</b><a href="https://vk.ru/r_a_a_s">vk.ru/r_a_a_s</a> (in Russian)</div>
 </div>
 <h3 id="s8-map">8.1. Getting there: map</h3>
 <p>The skete stands on the northern edge of Karyes, the capital of the Holy Mountain, a few minutes’ walk from the Protaton. Pilgrims take the ferry from Ouranoupoli to the port of Dafni and the bus from there up to Karyes. The skete belongs to Vatopedi Monastery on the north-east coast.</p>
@@ -511,7 +511,7 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
 <ol class="map-legend"><li class="main">St Andrew’s Skete (Serai)</li><li>Karyes and the Protaton</li><li>Vatopedi Monastery</li><li>Port of Dafni</li><li>Ouranoupoli: ferry and Pilgrims’ Bureau</li></ol>
 <p class="map-link"><a href="https://www.openstreetmap.org/?mlat=40.2621&amp;mlon=24.2444#map=14/40.2621/24.2444">Open in OpenStreetMap ↗</a></p>
 <h3 id="s8-1">8.2. Feedback</h3>
-<p>Write to us with questions, corrections or additions to the material on this site.</p><form class="fb" data-off="The form is not connected yet: sending will work soon." data-ok="Thank you! Your message has been sent." data-err="The message could not be sent. Please try again later."><label>Name<input name="name" autocomplete="name" required></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label><label>Message<textarea name="message" required></textarea></label><label class="hp" aria-hidden="true">x<input name="botcheck" tabindex="-1" autocomplete="off"></label><button type="submit">Send</button><div class="fb-status" role="status"></div></form>
+<p>Write to us with questions, corrections or additions to the material on this site.</p><form class="fb" data-subj="Message from the St Andrew Skete website (en)" data-off="The form is not connected yet: sending will work soon." data-ok="Thank you! Your message has been sent." data-err="The message could not be sent. Please try again later."><label>Name<input name="name" autocomplete="name" required></label><label>Email (optional)<input name="email" type="email" autocomplete="email"></label><label>Message<textarea name="message" required></textarea></label><label class="hp" aria-hidden="true">x<input name="_honey" tabindex="-1" autocomplete="off"></label><button type="submit">Send</button><div class="fb-status" role="status"></div></form>
 </section>
 
 
@@ -570,12 +570,12 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
   }).catch(()=>{m.querySelector('.map-load')&&(m.querySelector('.map-load').textContent='—')})});
  window.__maps();
  // feedback form
- const f=document.querySelector('form.fb');if(!f)return;const st=f.querySelector('.fb-status');
+ const f=document.querySelector('form.fb');if(!f)return;const ep='https://formsubmit.co/ajax/'+atob('b3J0aG9kb2tzaWFzQGdtYWlsLmNvbQ==');const st=f.querySelector('.fb-status');
  f.addEventListener('submit',async e=>{e.preventDefault();
-  if(!f.getAttribute('action')){st.textContent=f.dataset.off;return}
   if(f.querySelector('.hp input').value)return;
-  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-   if(r.ok){f.reset();st.textContent=f.dataset.ok}else st.textContent=f.dataset.err}catch(_){st.textContent=f.dataset.err}});
+  const fd=new FormData(f);fd.append('_subject',f.dataset.subj);fd.append('_template','table');fd.append('_captcha','false');
+  try{const r=await fetch(ep,{method:'POST',body:fd,headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.success!=='false'&&j.success!==false){f.reset();st.textContent=f.dataset.ok}else st.textContent=f.dataset.err}catch(_){st.textContent=f.dataset.err}});
 })();
 </script>
 </body>
