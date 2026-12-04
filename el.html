@@ -573,9 +573,9 @@ footer::before{content:"✠";display:block;color:#d9a845;font-size:20px;margin-b
  const f=document.querySelector('form.fb');if(!f)return;const ep='https://formsubmit.co/ajax/'+atob('b3J0aG9kb2tzaWFzQGdtYWlsLmNvbQ==');const st=f.querySelector('.fb-status');
  f.addEventListener('submit',async e=>{e.preventDefault();
   if(f.querySelector('.hp input').value)return;
-  const fd=new FormData(f);fd.append('_subject',f.dataset.subj);fd.append('_template','table');fd.append('_captcha','false');
+  const fd=new FormData(f);if(!fd.get('email'))fd.delete('email');fd.append('_subject',f.dataset.subj);fd.append('_template','table');fd.append('_captcha','false');
   try{const r=await fetch(ep,{method:'POST',body:fd,headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
-   if(r.ok&&j.success!=='false'&&j.success!==false){f.reset();st.textContent=f.dataset.ok}else st.textContent=f.dataset.err}catch(_){st.textContent=f.dataset.err}});
+   if(r.ok&&j.success!=='false'&&j.success!==false){f.reset();st.textContent=f.dataset.ok}else{st.textContent=f.dataset.err+(j.message?' ['+j.message+']':' [HTTP '+r.status+']');console.warn('form',r.status,j)}}catch(x){st.textContent=f.dataset.err+' ['+(x&&x.message||'network')+']';console.warn('form',x)}});
 })();
 </script>
 </body>
